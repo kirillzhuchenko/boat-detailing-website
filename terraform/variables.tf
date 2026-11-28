@@ -16,9 +16,9 @@ variable "pub_subnet" {
   default = ["10.0.1.0/24"]
 }
 
-variable "priv_subnet_app" {
-  default = ["10.0.2.0/24"]
-}
+# variable "priv_subnet_app" {
+#   default = ["10.0.2.0/24"]
+# }
 
 variable "priv_subnet_db" {
   default = ["10.0.3.0/24"]
@@ -43,8 +43,7 @@ variable "db_pass" {
 }
 
 variable "db_name" {
-  type      = string
-  sensitive = true
+ default = "bluewater"
 }
 
 variable "db_server_name" {

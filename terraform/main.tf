@@ -29,15 +29,26 @@ module "vnet1" {
   resource_group_name    = module.res_group.resource_group_name
   location               = module.res_group.location
   app_port               = "5000"
-  db_port                = "5432"
 }
 
 module "lb1" {
-  source           = "./modules/load_balancer"
+  source              = "./modules/load_balancer"
+
+  resource_group_name = module.res_group.resource_group_name
+  location            = module.res_group.location
+  app_port            = "5000"
+}
+
+module "db1" {
+  source           = "./modules/db"
 
   resource_group_name = module.res_group.resource_group_name
   location = module.res_group.location
-  app_port = "5000"
+  db_login = var.db_login
+  db_pass = var.db_pass
+  priv_subnet_app = module.vnet1.priv_subnet_app
+  azurerm_virtual_network_id = module.vnet1.azurerm_virtual_network_id
+  azurerm_virtual_network_name = module.vnet1.azurerm_virtual_network_name
 }
 
 

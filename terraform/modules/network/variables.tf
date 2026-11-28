@@ -18,24 +18,11 @@ variable "priv_subnet_app" {
   default = ["10.0.2.0/24"]
 }
 
-variable "priv_subnet_db" {
-  default = ["10.0.3.0/24"]
-}
-
-variable "pub_rt_hop_type" {
-  default = "Internet"
+variable "app_port" {
+  type = string
+  default = "5000"
 }
 
 variable "def_protocol" {
   default = "Tcp"
-}
-
-variable "db_port" {
-  type    = string
-  default = 5432
-}
-
-variable "app_port" {
-  type    = string
-  default = 5000
 }

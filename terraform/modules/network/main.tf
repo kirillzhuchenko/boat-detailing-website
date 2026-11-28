@@ -32,24 +32,6 @@ resource "azurerm_subnet" "priv_subnet_app" {
   default_outbound_access_enabled = false
 }
 
-resource "azurerm_subnet" "priv_subnet_db" {
-  name                                          = "priv_subnet_db"
-  resource_group_name                           = var.resource_group_name
-  virtual_network_name                          = azurerm_virtual_network.vnet.name
-  address_prefixes                              = var.priv_subnet_db
-  default_outbound_access_enabled               = false
-  private_link_service_network_policies_enabled = true
-
-  delegation {
-    name = "fs"
-    service_delegation {
-      name = "Microsoft.DBforPostgreSQL/flexibleServers"
-      actions = [
-        "Microsoft.Network/virtualNetworks/subnets/join/action",
-      ]
-    }
-  }
-}
 
 # resource "azurerm_route_table" "pub_rt_westus2_lb" {
 #   location            = var.location
@@ -69,12 +51,6 @@ resource "azurerm_route_table" "priv_rt_app" {
   resource_group_name = var.resource_group_name
 }
 
-resource "azurerm_route_table" "priv_rt_db" {
-  location            = var.location
-  name                = "priv_rt_db"
-  resource_group_name = var.resource_group_name
-}
-
 # resource "azurerm_subnet_route_table_association" "pub" {
 #   route_table_id = azurerm_route_table.pub_rt_westus2_lb.id
 #   subnet_id      = azurerm_subnet.pub_sub_westus2_lb.id
@@ -85,10 +61,7 @@ resource "azurerm_subnet_route_table_association" "priv_app" {
   subnet_id      = azurerm_subnet.priv_subnet_app.id
 }
 
-resource "azurerm_subnet_route_table_association" "priv_db" {
-  route_table_id = azurerm_route_table.priv_rt_db.id
-  subnet_id      = azurerm_subnet.priv_subnet_db.id
-}
+
 
 
 
@@ -169,60 +142,13 @@ resource "azurerm_network_security_group" "priv_sgr_app" {
   # To access Vault or DB, set private endpoints
 }
 
-resource "azurerm_network_security_group" "priv_sgr_db" {
-  location            = var.location
-  name                = "priv_sgr_db"
-  resource_group_name = var.resource_group_name
 
-  # Allow only the private subnet from app to reach the db port
-  security_rule {
-    name                       = "allow_priv_subnet_app_to_db"
-    priority                   = 100
-    direction                  = "Inbound"
-    access                     = "Allow"
-    protocol                   = var.def_protocol
-    source_port_range          = "*"
-    destination_port_range     = var.db_port # db port
-    source_address_prefixes    = var.priv_subnet_app
-    destination_address_prefix = "VirtualNetwork"
-  }
-
-  # Block everything else from the VNet
-  security_rule {
-    name                       = "deny_inbound_traffic"
-    priority                   = 200
-    direction                  = "Inbound"
-    access                     = "Deny"
-    protocol                   = "*"
-    source_port_range          = "*"
-    destination_port_range     = "*"
-    source_address_prefix      = "*"
-    destination_address_prefix = "*"
-  }
-
-  # Block direct outbound to the internet
-  security_rule {
-    name                       = "deny_outbound_traffic"
-    priority                   = 100
-    direction                  = "Outbound"
-    access                     = "Deny"
-    protocol                   = "*"
-    source_port_range          = "*"
-    destination_port_range     = "*"
-    source_address_prefix      = "*"
-    destination_address_prefix = "Internet"
-  }
-}
 
 resource "azurerm_subnet_network_security_group_association" "priv_app" {
   network_security_group_id = azurerm_network_security_group.priv_sgr_app.id
   subnet_id                 = azurerm_subnet.priv_subnet_app.id
 }
 
-resource "azurerm_subnet_network_security_group_association" "priv_db" {
-  network_security_group_id = azurerm_network_security_group.priv_sgr_db.id
-  subnet_id                 = azurerm_subnet.priv_subnet_db.id
-}
 
 # resource "azurerm_subnet_network_security_group_association" "pub_lb" {
 #   network_security_group_id = azurerm_network_security_group.pub_sgr_westus2_lb.id
