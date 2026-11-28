@@ -7,13 +7,6 @@ terraform {
   }
 }
 
-provider "azurerm" {
-  features {
-    resource_group {
-      prevent_deletion_if_contains_resources = false
-    }
-  }
-}
 
 
 # Azure Virtual Network
@@ -97,13 +90,6 @@ resource "azurerm_subnet_route_table_association" "priv_db" {
   subnet_id      = azurerm_subnet.priv_subnet_db.id
 }
 
-resource "azurerm_public_ip" "static_ip" {
-  name                = "pub_static_ip"
-  location            = var.location
-  resource_group_name = var.resource_group_name
-  allocation_method   = "Static"
-  sku                 = "Standard"
-}
 
 
 # Network Security Group
@@ -138,7 +124,7 @@ resource "azurerm_network_security_group" "priv_sgr_app" {
     access                     = "Allow"
     protocol                   = var.def_protocol
     source_port_range          = "*"
-    destination_port_range     = "5000" # app port
+    destination_port_range     = var.app_port # app port
     source_address_prefix      = "AzureLoadBalancer"
     destination_address_prefix = "*"
   }

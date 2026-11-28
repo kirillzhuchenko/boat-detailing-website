@@ -32,7 +32,13 @@ module "vnet1" {
   db_port                = "5432"
 }
 
+module "lb1" {
+  source           = "./modules/load_balancer"
 
+  resource_group_name = module.res_group.resource_group_name
+  location = module.res_group.location
+  app_port = "5000"
+}
 
 
 # resource "azurerm_resource_group" "az_res_gr" {
