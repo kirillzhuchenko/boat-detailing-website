@@ -43,7 +43,7 @@ variable "db_pass" {
 }
 
 variable "db_name" {
- default = "bluewater"
+  default = "bluewater"
 }
 
 variable "db_server_name" {

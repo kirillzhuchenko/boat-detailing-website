@@ -23,13 +23,13 @@ module "res_group" {
 }
 
 module "vnet1" {
-  source                 = "./modules/network"
-  vnet_name              = "vnet-west2"
-  app_port               = "5000"
-  db_port                = "5432"
-  priv_dns_zone          = var.priv_dns_zone
-  resource_group_name    = module.res_group.resource_group_name
-  location               = module.res_group.location
+  source              = "./modules/network"
+  vnet_name           = "vnet-west2"
+  app_port            = "5000"
+  db_port             = "5432"
+  priv_dns_zone       = var.priv_dns_zone
+  resource_group_name = module.res_group.resource_group_name
+  location            = module.res_group.location
 }
 
 module "lb1" {
