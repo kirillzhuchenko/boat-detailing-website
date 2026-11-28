@@ -1,11 +1,9 @@
 variable "resource_group_name" {
-  type    = string
-  default = "WestUS_2"
+  type = string
 }
 
 variable "location" {
-  type    = string
-  default = "westus2"
+  type = string
 }
 
 variable "vnet_name" {

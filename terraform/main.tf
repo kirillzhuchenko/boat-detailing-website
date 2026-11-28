@@ -15,17 +15,27 @@ provider "azurerm" {
   }
 }
 
+
+module "res_group" {
+  source              = "./modules/res_group"
+
+  resource_group_name = "westus2"
+  location            = "westus2"
+}
+
 module "vnet1" {
   source                 = "./modules/network"
 
-  resource_group_name    = "westus2"
-  location               = "westus2"
+  resource_group_name    = module.res_group.resource_group_name
+  location               = module.res_group.location
   vnet_name              = "vnet_westus2"
   priv_subnet_app_name   = "priv_sub_westus2_app"
   priv_subnet_db_name    = "priv_sub_westus2_db"
   priv_rt_app_name       = "priv_rt_westus2_app"
   priv_rt_db_name        = "priv_rt_westus2_db"
 }
+
+
 
 
 # resource "azurerm_resource_group" "az_res_gr" {

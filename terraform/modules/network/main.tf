@@ -15,16 +15,12 @@ provider "azurerm" {
   }
 }
 
-resource "azurerm_resource_group" "az_res_gr" {
-  location = var.location
-  name     = var.resource_group_name
-}
 
 # Azure Virtual Network
 resource "azurerm_virtual_network" "vnet" {
-  location            = azurerm_resource_group.az_res_gr.location
+  location            = var.location
   name                = var.vnet_name
-  resource_group_name = azurerm_resource_group.az_res_gr.name
+  resource_group_name = var.resource_group_name
   address_space       = var.vnet_addr
 }
 
@@ -37,7 +33,7 @@ resource "azurerm_virtual_network" "vnet" {
 
 resource "azurerm_subnet" "priv_subnet_app" {
   name                            = var.priv_subnet_app_name
-  resource_group_name             = azurerm_resource_group.az_res_gr.name
+  resource_group_name             = var.resource_group_name
   virtual_network_name            = azurerm_virtual_network.vnet.name
   address_prefixes                = var.priv_subnet_app
   default_outbound_access_enabled = false
@@ -45,7 +41,7 @@ resource "azurerm_subnet" "priv_subnet_app" {
 
 resource "azurerm_subnet" "priv_subnet_db" {
   name                                          = var.priv_subnet_db_name
-  resource_group_name                           = azurerm_resource_group.az_res_gr.name
+  resource_group_name                           = var.resource_group_name
   virtual_network_name                          = azurerm_virtual_network.vnet.name
   address_prefixes                              = var.priv_subnet_db
   default_outbound_access_enabled               = false
@@ -75,15 +71,15 @@ resource "azurerm_subnet" "priv_subnet_db" {
 # }
 
 resource "azurerm_route_table" "priv_rt_app" {
-  location            = azurerm_resource_group.az_res_gr.location
+  location            = var.location
   name                = var.priv_rt_app_name
-  resource_group_name = azurerm_resource_group.az_res_gr.name
+  resource_group_name = var.resource_group_name
 }
 
 resource "azurerm_route_table" "priv_rt_db" {
-  location            = azurerm_resource_group.az_res_gr.location
+  location            = var.location
   name                = var.priv_rt_db_name
-  resource_group_name = azurerm_resource_group.az_res_gr.name
+  resource_group_name = var.resource_group_name
 }
 
 # resource "azurerm_subnet_route_table_association" "pub" {
@@ -103,8 +99,8 @@ resource "azurerm_subnet_route_table_association" "priv_db" {
 
 resource "azurerm_public_ip" "static_ip" {
   name                = var.pub_static_ip
-  location            = azurerm_resource_group.az_res_gr.location
-  resource_group_name = azurerm_resource_group.az_res_gr.name
+  location            = var.location
+  resource_group_name = var.resource_group_name
   allocation_method   = "Static"
   sku                 = "Standard"
 }
