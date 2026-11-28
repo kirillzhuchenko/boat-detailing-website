@@ -12,7 +12,7 @@ terraform {
 resource "azurerm_linux_virtual_machine_scale_set" "app_fleet" {
   admin_username      = var.username
   location            = var.location
-  name                = "vmfleetwestus2"
+  name                = var.scale_set_name
   resource_group_name = var.resource_group_name
   sku                 = var.vm_cale_set_sku
   instances           = 2

@@ -68,3 +68,7 @@ variable "priv_subnet_app_id" {
 variable "lb_addr_pool_id" {
   type = string
 }
+
+variable "scale_set_name" {
+  type = string
+}

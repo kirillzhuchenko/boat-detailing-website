@@ -18,32 +18,31 @@ provider "azurerm" {
 
 module "res_group" {
   source              = "./modules/res_group"
-
   resource_group_name = "westus2"
   location            = "westus2"
 }
 
 module "vnet1" {
   source                 = "./modules/network"
-
-  resource_group_name    = module.res_group.resource_group_name
-  location               = module.res_group.location
+  vnet_name              = "vnet-west2"
   app_port               = "5000"
   db_port                = "5432"
   priv_dns_zone          = var.priv_dns_zone
+  resource_group_name    = module.res_group.resource_group_name
+  location               = module.res_group.location
 }
 
 module "lb1" {
   source              = "./modules/load_balancer"
-
+  static_ip_name      = "static_ip_westus2"
+  app_port            = "5000"
   resource_group_name = module.res_group.resource_group_name
   location            = module.res_group.location
-  app_port            = "5000"
+
 }
 
 module "db1" {
   source              = "./modules/db"
-
   resource_group_name = module.res_group.resource_group_name
   location            = module.res_group.location
   db_login            = var.db_login
@@ -53,11 +52,11 @@ module "db1" {
 }
 
 module "scale_set1" {
-  source           = "./modules/scale_set"
-
+  source              = "./modules/scale_set"
+  scale_set_name      = "vmfleetwestus2"
+  first_public_key    = var.first_public_key
   resource_group_name = module.res_group.resource_group_name
   location            = module.res_group.location
-  first_public_key    = var.first_public_key
   priv_subnet_app_id  = module.vnet1.priv_subnet_app_id
   priv_sgr_app_id     = module.vnet1.priv_sgr_app_id
   lb_addr_pool_id     = module.lb1.lb_addr_pool_id

@@ -54,7 +54,6 @@ variable "db_create_mode" {
   default = "Default"
 }
 
-
 variable "pub_rt_hop_type" {
   default = "Internet"
 }

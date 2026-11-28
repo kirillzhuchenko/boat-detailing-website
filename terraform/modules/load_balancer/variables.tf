@@ -14,3 +14,7 @@ variable "app_port" {
 variable "def_protocol" {
   default = "Tcp"
 }
+
+variable "static_ip_name" {
+  type = string
+}

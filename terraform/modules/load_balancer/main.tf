@@ -9,7 +9,7 @@ terraform {
 
 
 resource "azurerm_public_ip" "static_ip" {
-  name                = "pub_static_ip"
+  name                = var.static_ip_name
   location            = var.location
   resource_group_name = var.resource_group_name
   allocation_method   = "Static"

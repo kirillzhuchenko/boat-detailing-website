@@ -40,3 +40,7 @@ variable "app_port" {
 variable "def_protocol" {
   default = "Tcp"
 }
+
+variable "vnet_name" {
+  type = string
+}
