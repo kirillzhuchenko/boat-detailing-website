@@ -52,6 +52,16 @@ module "db1" {
   private_dns_zone_id = module.vnet1.private_dns_zone_id
 }
 
+module "scale_set1" {
+  source           = "./modules/scale_set"
+
+  resource_group_name = module.res_group.resource_group_name
+  location            = module.res_group.location
+  first_public_key    = var.first_public_key
+  priv_subnet_app_id  = module.vnet1.priv_subnet_app_id
+  priv_sgr_app_id     = module.vnet1.priv_sgr_app_id
+  lb_addr_pool_id     = module.lb1.lb_addr_pool_id
+}
 
 # resource "azurerm_resource_group" "az_res_gr" {
 #   location = var.location
