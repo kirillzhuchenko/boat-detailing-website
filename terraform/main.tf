@@ -28,11 +28,8 @@ module "vnet1" {
 
   resource_group_name    = module.res_group.resource_group_name
   location               = module.res_group.location
-  vnet_name              = "vnet_westus2"
-  priv_subnet_app_name   = "priv_sub_westus2_app"
-  priv_subnet_db_name    = "priv_sub_westus2_db"
-  priv_rt_app_name       = "priv_rt_westus2_app"
-  priv_rt_db_name        = "priv_rt_westus2_db"
+  app_port               = "5000"
+  db_port                = "5432"
 }
 
 

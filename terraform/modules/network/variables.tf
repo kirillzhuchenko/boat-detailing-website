@@ -6,11 +6,6 @@ variable "location" {
   type = string
 }
 
-variable "vnet_name" {
-  type    = string
-  default = "vnet_westus2"
-}
-
 variable "vnet_addr" {
   default = ["10.0.0.0/16"]
 }
@@ -31,27 +26,16 @@ variable "pub_rt_hop_type" {
   default = "Internet"
 }
 
-variable "priv_subnet_app_name" {
-  type    = string
-  default = "priv_sub_westus2_app"
+variable "def_protocol" {
+  default = "Tcp"
 }
 
-variable "priv_subnet_db_name" {
+variable "db_port" {
   type    = string
-  default = "priv_sub_westus2_db"
+  default = 5432
 }
 
-variable "priv_rt_app_name" {
+variable "app_port" {
   type    = string
-  default = "priv_rt_westus2_app"
-}
-
-variable "priv_rt_db_name" {
-  type    = string
-  default = "priv_rt_westus2_db"
-}
-
-variable "pub_static_ip" {
-  type    = string
-  default = "pub_static_ip"
+  default = 5000
 }

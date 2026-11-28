@@ -1,11 +1,3 @@
-# variable "resource_group_name" {
-#   default = "WestUS_2"
-# }
-#
-# variable "location" {
-#   default = "westus2"
-# }
-
 variable "resource_group_name" {
   type    = string
   default = "WestUS_2"
