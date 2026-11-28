@@ -6,14 +6,6 @@ variable "location" {
   type = string
 }
 
-variable "priv_dns_zone" {
-  default = "bw.postgres.database.azure.com"
-}
-
-variable "azurerm_virtual_network_id" {
-  type = string
-}
-
 variable "db_version" {
   default = "18"
 }
@@ -62,9 +54,6 @@ variable "db_create_mode" {
   default = "Default"
 }
 
-variable "priv_subnet_db" {
-  default = ["10.0.3.0/24"]
-}
 
 variable "pub_rt_hop_type" {
   default = "Internet"
@@ -74,15 +63,9 @@ variable "def_protocol" {
   default = "Tcp"
 }
 
-variable "db_port" {
-  type    = string
-  default = 5432
+variable "delegated_subnet_id" {
+  type = string
 }
-
-variable "priv_subnet_app" {
-  type = list(string)
-}
-
-variable "azurerm_virtual_network_name" {
+variable "private_dns_zone_id" {
   type = string
 }
