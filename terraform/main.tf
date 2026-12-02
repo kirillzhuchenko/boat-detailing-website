@@ -54,7 +54,8 @@ module "db1" {
 module "scale_set1" {
   source              = "./modules/scale_set"
   scale_set_name      = "vmfleetwestus2"
-  first_public_key    = var.first_public_key
+  # first_public_key    = var.first_public_key
+  first_public_key    = file("~/.ssh/id_ed25519.pub")
   resource_group_name = module.res_group.resource_group_name
   location            = module.res_group.location
   priv_subnet_app_id  = module.vnet1.priv_subnet_app_id

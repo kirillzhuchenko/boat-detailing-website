@@ -37,9 +37,10 @@ repos:
         pass_filenames: false
         always_run: true
 
-      - id: trivy-conf
+      - id: trivy-terra-conf
         name: trivy scan config files
-        entry: trivy image --scanners misconfig --severity HIGH,CRITICAL --exit-code 1 --quiet app
+        entry: trivy config --severity HIGH,CRITICAL --exit-code 1 --tf-vars terraform/dummy-vars.tfvars terraform
         language: system
         pass_filenames: false
-        always_run: true
+        files: \.(tf|tfvars|ya?ml)$
+

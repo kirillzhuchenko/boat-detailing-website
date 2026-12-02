@@ -17,12 +17,12 @@ resource "azurerm_virtual_network" "vnet" {
   address_space       = var.vnet_addr
 }
 
-# resource "azurerm_subnet" "pub_sub_westus2_lb" {
-#   name                 = "pub_sub_westus2_lb"
-#   resource_group_name  = var.resource_group_name
-#   virtual_network_name = azurerm_virtual_network.vnet_westus2.name
-#   address_prefixes     = var.pub_subnet
-# }
+resource "azurerm_subnet" "pub_subnet_jump" {
+  name                 = "pub_sub_jump"
+  resource_group_name  = var.resource_group_name
+  virtual_network_name = azurerm_virtual_network.vnet.name
+  address_prefixes     = var.pub_subnet_jump
+}
 
 resource "azurerm_subnet" "priv_subnet_app" {
   name                            = "priv_subnet_app"
@@ -66,30 +66,30 @@ resource "azurerm_subnet_route_table_association" "priv_app" {
 
 
 # Network Security Group
-# resource "azurerm_network_security_group" "pub_sgr_westus2_lb" {
-#   location            = var.location
-#   name                = "pub_sgr_westus2_lb"
-#   resource_group_name = var.resource_group_name
-#
-#   security_rule {
-#     name                       = "allow_inbound_traffic"
-#     priority                   = 100
-#     direction                  = "Inbound"
-#     access                     = "Allow"
-#     protocol                   = var.def_protocol
-#     source_port_range          = "*"
-#     destination_port_ranges     = ["80", "443", "8080"] # LB port. Prob will have to use 443 and 80 redirect to 443
-#     source_address_prefix      = "Internet"
-#     destination_address_prefix = "*"
-#   }
-# }
+resource "azurerm_network_security_group" "pub_sgr_jump" {
+  location            = var.location
+  name                = "pub_sgr_jump"
+  resource_group_name = var.resource_group_name
+
+  security_rule {
+    name                       = "allow_ssh_from_admin"
+    priority                   = 100
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = var.def_protocol
+    source_port_range          = "*"
+    destination_port_rang      = "22"
+    source_address_prefix      = var.admin_pub_ip
+    destination_address_prefix = "*"
+  }
+}
 
 resource "azurerm_network_security_group" "priv_sgr_app" {
   location            = var.location
   name                = "priv_sgr_app"
   resource_group_name = var.resource_group_name
 
-  # Allow only the public subnet to reach the app port
+  # Allow only the azure LB to reach the app port
   security_rule {
     name                       = "allow_lb_probe"
     priority                   = 100
@@ -102,15 +102,16 @@ resource "azurerm_network_security_group" "priv_sgr_app" {
     destination_address_prefix = "*"
   }
 
+  # Won't allow to ssh into the app because it's on the private subnet, either add jump host or app gateway
   security_rule {
-    name                       = "allow_app_from_internet"
+    name                       = "allow_ssh_to_app"
     priority                   = 150
     direction                  = "Inbound"
     access                     = "Allow"
-    protocol                   = "Tcp"
+    protocol                   = var.def_protocol
     source_port_range          = "*"
-    destination_port_range     = var.app_port
-    source_address_prefix      = "Internet"
+    destination_port_range     = "22"
+    source_address_prefix      = var.addr_prefix
     destination_address_prefix = "*"
   }
 
@@ -149,12 +150,10 @@ resource "azurerm_subnet_network_security_group_association" "priv_app" {
   subnet_id                 = azurerm_subnet.priv_subnet_app.id
 }
 
-
-# resource "azurerm_subnet_network_security_group_association" "pub_lb" {
-#   network_security_group_id = azurerm_network_security_group.pub_sgr_westus2_lb.id
-#   subnet_id                 = azurerm_subnet.pub_sub_westus2_lb.id
-# }
-#
+resource "azurerm_subnet_network_security_group_association" "jump_host" {
+  network_security_group_id = azurerm_network_security_group.pub_sgr_jump.id
+  subnet_id                 = azurerm_subnet.pub_subnet_jump.id
+}
 
 resource "azurerm_subnet" "priv_subnet_db" {
   name                                          = "priv_subnet_db"

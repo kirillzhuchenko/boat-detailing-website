@@ -26,4 +26,3 @@ terraform/.terraform
 terraform/terraform.tfvars
 terraform/*.tfstate.*
 terraform/*.tfstate
-terraform/*.png

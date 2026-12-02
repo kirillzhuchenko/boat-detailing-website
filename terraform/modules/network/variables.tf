@@ -10,8 +10,8 @@ variable "vnet_addr" {
   default = ["10.0.0.0/16"]
 }
 
-variable "pub_subnet" {
-  default = ["10.0.1.0/24"]
+variable "pub_subnet_jump" {
+  default = ["10.0.1.0/32"]
 }
 
 variable "priv_subnet_app" {
@@ -43,4 +43,8 @@ variable "def_protocol" {
 
 variable "vnet_name" {
   type = string
+}
+
+variable "admin_pub_ip" {
+  default = "73.254.141.118"
 }
