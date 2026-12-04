@@ -43,6 +43,7 @@ module "lb1" {
 
 module "db1" {
   source              = "./modules/db"
+  db_name             = "bw-db-001"
   resource_group_name = module.res_group.resource_group_name
   location            = module.res_group.location
   db_login            = var.db_login

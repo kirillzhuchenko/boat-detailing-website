@@ -79,7 +79,7 @@ resource "azurerm_network_security_group" "pub_sgr_jump" {
     access                     = "Allow"
     protocol                   = var.def_protocol
     source_port_range          = "*"
-    destination_port_range     = 22
+    destination_port_range     = "22"
     source_address_prefix      = var.admin_pub_ip
     destination_address_prefix = "*"
   }

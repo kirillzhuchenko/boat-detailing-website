@@ -22,7 +22,6 @@ variable "db_pass" {
 
 variable "db_name" {
   type    = string
-  default = "bluewater"
 }
 
 variable "db_server_name" { # keep until figure out if random name is worse
