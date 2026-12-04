@@ -34,7 +34,7 @@ variable "db_port" {
 
 variable "app_port" {
   type = string
-  default = "5000"
+  default = "80"
 }
 
 variable "def_protocol" {

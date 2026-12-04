@@ -7,16 +7,10 @@ terraform {
   }
 }
 
-resource "random_string" "db_suffix" {
-  length  = 6
-  special = false
-  upper   = false
-}
-
 # Create database
 resource "azurerm_postgresql_flexible_server" "db_server" {
   location                      = var.location
-  name                          = "bw-db-${random_string.db_suffix.result}"
+  name                          = var.db_name
   resource_group_name           = var.resource_group_name
   version                       = var.db_version
   delegated_subnet_id           = var.delegated_subnet_id
