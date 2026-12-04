@@ -136,6 +136,7 @@ jobs:
           scan-ref: ${{ matrix.folder }}
           tf-vars: terraform/dummy-vars.tfvars
           scanners: misconfig,vuln
+          version: 'v0.76.2'
           format: 'table'
           severity: 'CRITICAL,HIGH'
           exit-code: '1'
