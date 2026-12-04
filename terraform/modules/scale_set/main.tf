@@ -15,7 +15,7 @@ resource "azurerm_linux_virtual_machine_scale_set" "app_fleet" {
   name                = var.scale_set_name
   resource_group_name = var.resource_group_name
   sku                 = var.vm_cale_set_sku
-  instances           = 2
+  instances           = 1
 
   admin_ssh_key {
     username   = var.username
