@@ -112,24 +112,33 @@ jobs:
           retention-days: 5
 
   # Scan IaC files
-  IaC_scan:
-    name: Trivy IaC scanner
+
+  iac_scan:
+    name: Trivy IaC scan
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        folder:
+          - ./terraform
     permissions:
       contents: read
       security-events: write
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
 
-      - name: Run Trivy IaC scanner in misconfig mode
+      - name: Scan ${{ matrix.folder }}
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 #v0.36.0
         with:
-          scan-type: 'config'
-          version: 'v0.76.2'
-          severity: 'CRITICAL'
+          scan-type: 'fs'
+          scan-ref: ${{ matrix.folder }}
           tf-vars: terraform/dummy-vars.tfvars
+          scanners: misconfig,vuln
+          format: 'table'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'
           output: /tmp/trivy-iac-scan.tar
 
       - name: Upload artifact
