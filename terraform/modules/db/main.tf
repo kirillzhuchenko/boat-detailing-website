@@ -24,7 +24,6 @@ resource "azurerm_postgresql_flexible_server" "db_server" {
   public_network_access_enabled = false
   administrator_login           = var.db_login
   administrator_password        = var.db_pass
-  zone                          = "1"
   backup_retention_days         = 14
   create_mode                   = var.db_create_mode
   sku_name                      = var.db_sku_name

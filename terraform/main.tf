@@ -18,13 +18,13 @@ provider "azurerm" {
 
 module "res_group" {
   source              = "./modules/res_group"
-  resource_group_name = "westus2"
-  location            = "westus2"
+  resource_group_name = "westus3"
+  location            = "westus3"
 }
 
 module "vnet1" {
   source              = "./modules/network"
-  vnet_name           = "vnet-west2"
+  vnet_name           = "vnet-westus3"
   app_port            = "5000"
   db_port             = "5432"
   priv_dns_zone       = var.priv_dns_zone
@@ -61,6 +61,15 @@ module "scale_set1" {
   priv_subnet_app_id  = module.vnet1.priv_subnet_app_id
   priv_sgr_app_id     = module.vnet1.priv_sgr_app_id
   lb_addr_pool_id     = module.lb1.lb_addr_pool_id
+}
+
+module "jump_host_vm" {
+  source              = "./modules/jump_host_vm"
+  first_public_key    = file("~/.ssh/id_ed25519.pub")
+  resource_group_name = module.res_group.resource_group_name
+  location            = module.res_group.location
+  pub_subnet_jump     = module.vnet1.pub_subnet_jump
+  pub_subnet_jump_id  = module.vnet1.pub_subnet_jump_id
 }
 
 # resource "azurerm_resource_group" "az_res_gr" {

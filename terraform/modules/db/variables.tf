@@ -32,7 +32,7 @@ variable "db_server_name" { # keep until figure out if random name is worse
 
 variable "db_sku_name" {
   type    = string
-  default = "B_Standard_B2s"
+  default = "GP_Standard_D4ads_v5"
 }
 
 variable "db_storage_mb" {

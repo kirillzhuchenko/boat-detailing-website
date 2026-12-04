@@ -3,7 +3,9 @@ proxy or a load balancer and potentially can be a better option because of the b
 
 No firewall rules configured because of the small project size.
 
-PostgreSQL flexible server is used as a default DB
+PostgreSQL flexible server is used as a default DB.
+
+Jump-host VM is provisioned for an external SSH access to the private app subnet.
 
 Azure Load Balancer is used. No TLS termination on this step, only traffic redirection.
 TLS termination is performed on the background apps and later will be moved to the Application Gateway.

@@ -32,29 +32,30 @@ resource "azurerm_subnet" "priv_subnet_app" {
   default_outbound_access_enabled = false
 }
 
+# Think if public RT has to be customized or not
+resource "azurerm_route_table" "pub_rt_jump_host" {
+  location            = var.location
+  name                = "pub_rt_jump_host"
+  resource_group_name = var.resource_group_name
 
-# resource "azurerm_route_table" "pub_rt_westus2_lb" {
-#   location            = var.location
-#   name                = "pub_rt_westus2_lb"
-#   resource_group_name = var.resource_group_name
-#
-#   route {
-#     name           = "external"
-#     address_prefix = "0.0.0.0/0"
-#     next_hop_type  = var.pub_rt_hop_type # Internet
-#   }
-# }
+  # route {
+  #   name           = "external"
+  #   address_prefix = "0.0.0.0/0"
+  #   next_hop_type  = var.pub_rt_hop_type # Internet
+  # }
+}
 
+# Think if private RT has to be customized or not
 resource "azurerm_route_table" "priv_rt_app" {
   location            = var.location
   name                = "priv_rt_app"
   resource_group_name = var.resource_group_name
 }
 
-# resource "azurerm_subnet_route_table_association" "pub" {
-#   route_table_id = azurerm_route_table.pub_rt_westus2_lb.id
-#   subnet_id      = azurerm_subnet.pub_sub_westus2_lb.id
-# }
+resource "azurerm_subnet_route_table_association" "pub_jump_host" {
+  route_table_id = azurerm_route_table.pub_rt_jump_host.id
+  subnet_id      = azurerm_subnet.pub_subnet_jump.id
+}
 
 resource "azurerm_subnet_route_table_association" "priv_app" {
   route_table_id = azurerm_route_table.priv_rt_app.id
@@ -78,7 +79,7 @@ resource "azurerm_network_security_group" "pub_sgr_jump" {
     access                     = "Allow"
     protocol                   = var.def_protocol
     source_port_range          = "*"
-    destination_port_rang      = "22"
+    destination_port_range     = 22
     source_address_prefix      = var.admin_pub_ip
     destination_address_prefix = "*"
   }
@@ -102,16 +103,16 @@ resource "azurerm_network_security_group" "priv_sgr_app" {
     destination_address_prefix = "*"
   }
 
-  # Won't allow to ssh into the app because it's on the private subnet, either add jump host or app gateway
+  # Allow SSH from the Jump-Host
   security_rule {
-    name                       = "allow_ssh_to_app"
+    name                       = "allow_ssh_from_jump"
     priority                   = 150
     direction                  = "Inbound"
     access                     = "Allow"
     protocol                   = var.def_protocol
     source_port_range          = "*"
     destination_port_range     = "22"
-    source_address_prefix      = var.addr_prefix
+    source_address_prefixes    = var.pub_subnet_jump
     destination_address_prefix = "*"
   }
 
@@ -140,7 +141,6 @@ resource "azurerm_network_security_group" "priv_sgr_app" {
     source_address_prefix      = "*"
     destination_address_prefix = "Internet"
   }
-  # To access Vault or DB, set private endpoints
 }
 
 

@@ -10,6 +10,14 @@ output "priv_subnet_app_id" {
   value = azurerm_subnet.priv_subnet_app.id
 }
 
+output "pub_subnet_jump_id" {
+  value = azurerm_subnet.pub_subnet_jump.id
+}
+
+output "pub_subnet_jump" {
+  value = azurerm_subnet.pub_subnet_jump.address_prefixes
+}
+
 output "azurerm_virtual_network_name" {
   value = azurerm_virtual_network.vnet.name
 }

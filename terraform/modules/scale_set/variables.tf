@@ -6,7 +6,6 @@ variable "location" {
   type = string
 }
 
-
 variable "username" {
   type    = string
   default = "adminuser"
@@ -14,7 +13,7 @@ variable "username" {
 
 variable "vm_cale_set_sku" {
   type    = string
-  default = "Standard_D2alds_v7"
+  default = "Standard_D2lds_v7"
 }
 
 variable "vm_sir_publisher" {

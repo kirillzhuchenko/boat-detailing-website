@@ -11,7 +11,7 @@ variable "vnet_addr" {
 }
 
 variable "pub_subnet_jump" {
-  default = ["10.0.1.0/32"]
+  default = ["10.0.1.0/28"]
 }
 
 variable "priv_subnet_app" {
