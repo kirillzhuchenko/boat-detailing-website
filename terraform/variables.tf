@@ -167,7 +167,7 @@ variable "priv_dns_zone" {
 #   default = "dhi.io/nginx:1-alpine"
 # }
 #
-# variable "first_public_key" {
-#   type      = string
-#   sensitive = true
-# }
+variable "first_public_key" {
+  type      = string
+  sensitive = true
+}
