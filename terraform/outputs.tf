@@ -1,7 +1,7 @@
-# output "resource_group_name" {
-#   value = azurerm_resource_group.az_res_gr.name
-# }
+output "jump_host_ip_address" {
+  value = module.jump_host_vm.jump_host_ip_address
+}
 #
-# output "location" {
-#   value = azurerm_resource_group.az_res_gr.location
+# output "" {
+#   value = ""
 # }

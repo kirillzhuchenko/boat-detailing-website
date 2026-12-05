@@ -41,16 +41,16 @@ module "lb1" {
 
 }
 
-module "db1" {
-  source              = "./modules/db"
-  db_name             = "bw-db-001"
-  resource_group_name = module.res_group.resource_group_name
-  location            = module.res_group.location
-  db_login            = var.db_login
-  db_pass             = var.db_pass
-  delegated_subnet_id = module.vnet1.db_subnet_id
-  private_dns_zone_id = module.vnet1.private_dns_zone_id
-}
+# module "db1" {
+#   source              = "./modules/db"
+#   db_name             = "bw-db-001"
+#   resource_group_name = module.res_group.resource_group_name
+#   location            = module.res_group.location
+#   db_login            = var.db_login
+#   db_pass             = var.db_pass
+#   delegated_subnet_id = module.vnet1.db_subnet_id
+#   private_dns_zone_id = module.vnet1.private_dns_zone_id
+# }
 
 module "scale_set1" {
   source              = "./modules/scale_set"
