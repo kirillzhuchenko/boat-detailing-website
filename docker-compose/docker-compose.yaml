@@ -1,9 +1,9 @@
 services:
 
-  nginx:
+  web:
     image: nginx:1.31.8
     ports:
-      - "80:80"
+      - "8080:8080"
       - "443:443"
     networks:
       - frontend
@@ -17,10 +17,10 @@ services:
       timeout: 5s
       retries: 5
     depends_on:
-      - web
+      - app
 
 
-  web:
+  app:
     image: app
     networks:
       - frontend

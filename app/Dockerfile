@@ -1,27 +1,33 @@
-# Stage 1: Build dependencies (-dev variant has a shell and pip)
+# Stage 1: Build dependencies (-dev variant has a shell)
 FROM dhi.io/python:3.12-dev AS build
 
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 WORKDIR /app
 
-COPY requirements.txt .
+# Use the image's Python (never download one); copy files instead of linking
+ENV UV_PYTHON_DOWNLOADS=never \
+    UV_LINK_MODE=copy
 
-# Install dependencies into a plain directory instead of a venv
-RUN pip install --no-cache-dir --target /app/deps -r requirements.txt
+COPY pyproject.toml uv.lock ./
+
+# Creates /app/.venv
+RUN uv sync --locked --no-dev --no-install-project
 
 
-# Stage 2: Runtime (minimal, nonroot, no shell)
+# Stage 2: Runtime (minimal, nonroot, no shell, so no RUN here)
 FROM dhi.io/python:3.12
 
 WORKDIR /app
 
-# Copy installed packages from the build stage
-COPY --from=build /app/deps /app/deps
-
-# Copy application source
+# Copy application source (keep .venv out through .dockerignore)
 COPY . .
 
-ENV PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/app/deps:/app
+# Copy the virtual environment from the build stage
+COPY --from=build /app/.venv /app/.venv
+
+ENV PATH="/app/.venv/bin:$PATH" \
+    PYTHONPATH=/app \
+    PYTHONUNBUFFERED=1
 
 # Launcher runs database.py, then main.py
 # nosemgrep dockerfile.security.missing-user-entrypoint.missing-user-entrypoint
