@@ -1,6 +1,7 @@
 name: main.py CI
 
 on:
+  push:
   pull_request:
     branches:
       - feature
@@ -121,6 +122,7 @@ jobs:
       matrix:
         folder:
           - ./terraform
+          - ./ansible
     permissions:
       contents: read
       security-events: write
@@ -150,6 +152,33 @@ jobs:
           archive: true
           if-no-files-found: warn
           retention-days: 5
+
+  tf-validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - name: Checkout dependency
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e     # v4.0.1
+        with:
+          terraform_version: "1.17.2"
+
+      - name: Terraform fmt
+        id: fmt
+        run: terraform fmt -check
+        continue-on-error: true
+
+      - name: Terraform Init
+        id: init
+        run: terraform init -input=false
+
+      - name: Terraform Validate
+        id: validate
+        run: terraform validate
 
   pytest:
     runs-on: ubuntu-latest
@@ -277,6 +306,8 @@ jobs:
     permissions:
       packages: write
       contents: read
+
+    if: github.event_name == 'pull_request'
     steps:
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
