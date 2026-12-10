@@ -3,7 +3,7 @@ services:
   web:
     image: nginx:1.31.8
     ports:
-      - "8080:8080"
+      - "80:80"
       - "443:443"
     networks:
       - frontend
@@ -21,7 +21,7 @@ services:
 
 
   app:
-    image: app
+    image: kirillzhuchenko97/boat-detailing-website:feature-276c8c32d91525b1424b8c946d4b6ac951162896
     networks:
       - frontend
       - backend
