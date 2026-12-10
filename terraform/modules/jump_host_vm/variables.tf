@@ -12,7 +12,7 @@ variable "first_public_key" {
 }
 
 variable "username" {
-  default = "adminuser"
+  default = "azureuser"
 }
 
 variable "jump_size" {
