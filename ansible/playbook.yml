@@ -1,0 +1,11 @@
+- name: Conf remote server
+  hosts: dev
+  become: yes
+  roles:
+    - install_curl
+    - docker
+    - compose_file
+    - supply_conf_env
+    - uninstall_curl
+
+

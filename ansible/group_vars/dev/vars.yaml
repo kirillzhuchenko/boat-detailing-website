@@ -1,0 +1,6 @@
+---
+project_root_dir: "{{ playbook_dir }}/.."
+compose_file_src: "{{ project_root_dir }}/docker-compose/docker-compose.yaml"
+nginx_conf_src: "{{ project_root_dir }}/docker-compose/nginx.conf"
+env_src: "{{ project_root_dir }}/app/.env"
+username: "azureuser"

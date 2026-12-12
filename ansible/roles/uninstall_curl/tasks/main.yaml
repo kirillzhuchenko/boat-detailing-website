@@ -1,0 +1,7 @@
+- name: Uninstall curl package
+  ansible.builtin.apt:
+    name:
+      - curl
+    state: absent
+    purge: true
+    update_cache: yes
