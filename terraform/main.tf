@@ -25,7 +25,7 @@ module "res_group" {
 module "vnet1" {
   source              = "./modules/network"
   vnet_name           = "vnet-westus3"
-  app_port            = "5000"
+  app_port            = "80"
   db_port             = "5432"
   priv_dns_zone       = var.priv_dns_zone
   resource_group_name = module.res_group.resource_group_name
@@ -35,27 +35,27 @@ module "vnet1" {
 module "lb1" {
   source              = "./modules/load_balancer"
   static_ip_name      = "static_ip_westus2"
-  app_port            = "5000"
+  app_port            = "80"
   resource_group_name = module.res_group.resource_group_name
   location            = module.res_group.location
 
 }
 
-module "db1" {
-  source              = "./modules/db"
-  db_name             = "bw-db-001"
-  resource_group_name = module.res_group.resource_group_name
-  location            = module.res_group.location
-  db_login            = var.db_login
-  db_pass             = var.db_pass
-  delegated_subnet_id = module.vnet1.db_subnet_id
-  private_dns_zone_id = module.vnet1.private_dns_zone_id
-}
+# module "db1" {
+#   source              = "./modules/db"
+#   db_name             = "bw-db-001"
+#   resource_group_name = module.res_group.resource_group_name
+#   location            = module.res_group.location
+#   db_login            = var.db_login
+#   db_pass             = var.db_pass
+#   delegated_subnet_id = module.vnet1.db_subnet_id
+#   private_dns_zone_id = module.vnet1.private_dns_zone_id
+# }
 
 module "scale_set1" {
-  source           = "./modules/scale_set"
-  scale_set_name   = "vmfleetwestus2"
-  first_public_key = var.first_public_key
+  source              = "./modules/scale_set"
+  scale_set_name      = "vmfleet"
+  first_public_key    = var.first_public_key
   # first_public_key    = file("~/.ssh/id_ed25519.pub")
   resource_group_name = module.res_group.resource_group_name
   location            = module.res_group.location

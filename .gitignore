@@ -25,3 +25,8 @@ terraform/.terraform
 terraform/terraform.tfvars
 terraform/*.tfstate.*
 terraform/*.tfstate
+
+**vault.yaml
+**nginx.conf
+**.env
+**ansible.cfg

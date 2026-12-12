@@ -8,7 +8,7 @@ variable "location" {
 
 variable "username" {
   type    = string
-  default = "adminuser"
+  default = "azureuser"
 }
 
 variable "vm_cale_set_sku" {

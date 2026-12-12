@@ -1,8 +1,0 @@
-- name: Conf remote server
-  hosts: app
-  become: yes
-  roles:
-    - docker
-
-
-
