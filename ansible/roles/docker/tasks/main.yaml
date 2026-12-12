@@ -2,7 +2,6 @@
   ansible.builtin.apt:
     name:
       - ca-certificates
-      - curl
     state: present
     update_cache: yes
 
@@ -10,13 +9,13 @@
   ansible.builtin.file:
     path: /etc/apt/keyrings
     state: directory
-    mode: '0700'
+    mode: '0755'
 
 - name: Download Docker official GPG key
   ansible.builtin.get_url:
     url: https://download.docker.com/linux/ubuntu/gpg
     dest: /etc/apt/keyrings/docker.asc
-    mode: '0600'
+    mode: '0644'
 
 - name: Add Docker APT repository
   ansible.builtin.deb822_repository:
@@ -25,7 +24,7 @@
     types: deb
     uris: https://download.docker.com/linux/ubuntu
     suites: "{{ ansible_distribution_release }}"
-    components: 29.10.1
+    components: stable
     architectures: "{{ 'amd64' if ansible_architecture == 'x86_64' else 'arm64' }}"
     signed_by: /etc/apt/keyrings/docker.asc
     state: present
@@ -34,8 +33,8 @@
 - name: Install Docker Engine, CLI, and Compose plugin
   ansible.builtin.apt:
     name:
-      - docker-ce
-      - docker-ce-cli
+      - docker-ce=5:29.10.1-*
+      - docker-ce-cli=5:29.10.1-*
       - containerd.io
       - docker-buildx-plugin
       - docker-compose-plugin
@@ -47,12 +46,3 @@
     name: docker
     state: started
     enabled: yes
-
-- name: Uninstall curl package
-  ansible.builtin.apt:
-    name:
-      - curl
-    become: true
-    state: absent
-    purge: true
-    update_cache: yes
