@@ -1,6 +1,6 @@
 services:
 
-  nginx:
+  web:
     image: nginx:1.31.8
     ports:
       - "80:80"
@@ -17,11 +17,11 @@ services:
       timeout: 5s
       retries: 5
     depends_on:
-      - web
+      - app
 
 
-  web:
-    image: app
+  app:
+    image: kirillzhuchenko97/boat-detailing-website:feature-276c8c32d91525b1424b8c946d4b6ac951162896
     networks:
       - frontend
       - backend
