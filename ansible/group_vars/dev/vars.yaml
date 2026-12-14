@@ -6,6 +6,6 @@ env_src: "{{ project_root_dir }}/app/.env"
 username: "azureuser"
 
 #ansible_user: "azureuser"
-#ansible_ssh_common_args: >-
-#  -o ProxyJump=azureuser@20.168.51.57
-#  -o StrictHostKeyChecking=accept-new
+#  -o ProxyJump=azureuser@20.125.120.156
+ansible_ssh_common_args: >-
+  -o StrictHostKeyChecking=accept-new

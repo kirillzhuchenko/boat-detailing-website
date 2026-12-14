@@ -1,13 +1,13 @@
 import os
 import subprocess
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__)) # abs path to the script
+BASE_DIR         = os.path.dirname(os.path.abspath(__file__)) # abs path to the script
 
-VENV_BIN = os.path.abspath(os.path.join(BASE_DIR, "..", "app", ".venv", "bin"))
+VENV_BIN         = os.path.abspath(os.path.join(BASE_DIR, "..", "app", ".venv", "bin"))
 ANSIBLE_PLAYBOOK = os.path.join(VENV_BIN, "ansible-playbook")
 
-TF_WORKDIR = os.path.abspath(os.path.join(BASE_DIR, "..", "terraform")) # relative path to TF project
-ANSIBLE_WORKDIR = os.path.abspath(os.path.join(BASE_DIR, "..", "ansible")) # relative path to Ansible project
+TF_WORKDIR       = os.path.abspath(os.path.join(BASE_DIR, "..", "terraform")) # relative path to TF project
+ANSIBLE_WORKDIR  = os.path.abspath(os.path.join(BASE_DIR, "..", "ansible")) # relative path to Ansible project
 
 
 # Run terraform apply
@@ -27,8 +27,6 @@ pub_ip = subprocess.run(
     text=True,            # return str instead of bytes
     check=True,           # raise an error if terraform fails
 )
-
-print(pub_ip.stdout)
 
 # Run Ansible playbook
 subprocess.run(
