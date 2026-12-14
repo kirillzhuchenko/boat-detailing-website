@@ -9,6 +9,14 @@ ANSIBLE_PLAYBOOK = os.path.join(VENV_BIN, "ansible-playbook")
 TF_WORKDIR       = os.path.abspath(os.path.join(BASE_DIR, "..", "terraform")) # relative path to TF project
 ANSIBLE_WORKDIR  = os.path.abspath(os.path.join(BASE_DIR, "..", "ansible")) # relative path to Ansible project
 
+# Run terraform validate
+subprocess.run(
+    ['terraform', 'validate'],
+    cwd=TF_WORKDIR,
+    text=True,
+    capture_output=False,
+    check=True,
+)
 
 # Run terraform apply
 subprocess.run(
@@ -32,6 +40,5 @@ pub_ip = subprocess.run(
 subprocess.run(
     [ANSIBLE_PLAYBOOK, '-i', 'inventory/dev/inventory.ini', 'playbook.yml', '--vault-password-file', os.path.expanduser('~/.ansible/vault_pass_boat.txt')],
     cwd=ANSIBLE_WORKDIR,
-    capture_output=True,
     check=True,
 )
