@@ -1,0 +1,39 @@
+import os
+import subprocess
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__)) # abs path to the script
+
+VENV_BIN = os.path.abspath(os.path.join(BASE_DIR, "..", "app", ".venv", "bin"))
+ANSIBLE_PLAYBOOK = os.path.join(VENV_BIN, "ansible-playbook")
+
+TF_WORKDIR = os.path.abspath(os.path.join(BASE_DIR, "..", "terraform")) # relative path to TF project
+ANSIBLE_WORKDIR = os.path.abspath(os.path.join(BASE_DIR, "..", "ansible")) # relative path to Ansible project
+
+
+# Run terraform apply
+subprocess.run(
+    ['terraform', 'apply', '-auto-approve'],
+    cwd=TF_WORKDIR,
+    text=True,
+    capture_output=False,
+    check=True,
+)
+
+# Requesting public IP of the Jump Host
+pub_ip = subprocess.run(
+    ['terraform', 'output', '-raw', 'jump_host_ip_address'],
+    cwd=TF_WORKDIR,       # current workdir
+    capture_output=True,  # collect stdout/stderr instead of printing them
+    text=True,            # return str instead of bytes
+    check=True,           # raise an error if terraform fails
+)
+
+print(pub_ip.stdout)
+
+# Run Ansible playbook
+subprocess.run(
+    [ANSIBLE_PLAYBOOK, '-i', 'inventory/dev/inventory.ini', 'playbook.yml', '--vault-password-file', os.path.expanduser('~/.ansible/vault_pass_boat.txt')],
+    cwd=ANSIBLE_WORKDIR,
+    capture_output=True,
+    check=True,
+)

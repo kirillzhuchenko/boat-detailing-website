@@ -4,3 +4,8 @@ compose_file_src: "{{ project_root_dir }}/docker-compose/docker-compose.yaml"
 nginx_conf_src: "{{ project_root_dir }}/docker-compose/nginx.conf"
 env_src: "{{ project_root_dir }}/app/.env"
 username: "azureuser"
+
+#ansible_user: "azureuser"
+#ansible_ssh_common_args: >-
+#  -o ProxyJump=azureuser@20.168.51.57
+#  -o StrictHostKeyChecking=accept-new

@@ -16,6 +16,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "ansible>=14.7.0",
     "pip-audit>=2.10.1",
 ]
 
