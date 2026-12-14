@@ -18,14 +18,14 @@ subprocess.run(
     check=True,
 )
 
-# Run terraform apply
-subprocess.run(
-    ['terraform', 'apply', '-auto-approve'],
-    cwd=TF_WORKDIR,
-    text=True,
-    capture_output=False,
-    check=True,
-)
+# # Run terraform apply
+# subprocess.run(
+#     ['terraform', 'apply', '-auto-approve'],
+#     cwd=TF_WORKDIR,
+#     text=True,
+#     capture_output=False,
+#     check=True,
+# )
 
 # Requesting public IP of the Jump Host
 pub_ip = subprocess.run(
@@ -35,6 +35,9 @@ pub_ip = subprocess.run(
     text=True,            # return str instead of bytes
     check=True,           # raise an error if terraform fails
 )
+
+with open(f'{ANSIBLE_WORKDIR}/inventory/dev/jump_host_addr.txt', 'w') as f:
+    print(pub_ip.stdout, file=f)
 
 # Run Ansible playbook
 subprocess.run(
