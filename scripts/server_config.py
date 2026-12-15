@@ -42,7 +42,7 @@ with open(f'{ANSIBLE_WORKDIR}/inventory/dev/jump_host_addr.txt', 'w') as f:
 
 # Run Ansible playbook
 subprocess.run(
-    [ANSIBLE_PLAYBOOK, '-i', 'inventory/dev/inventory.ini', 'playbook.yml', '--vault-password-file', os.path.expanduser('~/.ansible/vault_pass_boat.txt')],
+    [ANSIBLE_PLAYBOOK, '-i', 'inventory/dev/inventory.ini', 'playbook.yml'],
     cwd=ANSIBLE_WORKDIR,
     check=True,
 )
