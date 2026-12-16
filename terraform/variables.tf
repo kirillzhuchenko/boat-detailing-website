@@ -15,3 +15,7 @@ variable "db_name" {
 variable "priv_dns_zone" {
   default = "bw.postgres.database.azure.com"
 }
+
+variable "key_path" {
+  type = string
+}
