@@ -11,7 +11,7 @@ variable "vnet_addr" {
 }
 
 variable "pub_subnet_jump" {
-  default = ["10.0.1.0/28"]
+  default = ["10.0.4.0/28"]
 }
 
 variable "priv_subnet_app" {
@@ -20,6 +20,10 @@ variable "priv_subnet_app" {
 
 variable "priv_subnet_db" {
   default = ["10.0.3.0/24"]
+}
+
+variable "gateway_subnet" {
+  default = ["10.0.1.0/28"]
 }
 
 variable "priv_dns_zone" {

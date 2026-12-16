@@ -3,4 +3,10 @@ project_root_dir: "{{ playbook_dir }}/.."
 compose_file_src: "{{ project_root_dir }}/docker-compose/docker-compose.yaml"
 nginx_conf_src: "{{ project_root_dir }}/docker-compose/nginx.conf"
 env_src: "{{ project_root_dir }}/app/.env"
+jump_host_file: "{{ playbook_dir }}/inventory/dev/jump_host_addr.txt"
 username: "azureuser"
+
+ansible_user: "azureuser"
+ansible_ssh_common_args: >-
+  -o StrictHostKeyChecking=accept-new
+  -o ProxyJump=azureuser@{{ lookup('file', jump_host_file) | trim }}

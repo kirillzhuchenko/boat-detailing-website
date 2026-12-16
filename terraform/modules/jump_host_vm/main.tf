@@ -44,9 +44,9 @@ resource "azurerm_public_ip" "static_ip" {
 }
 
 resource "azurerm_network_interface" "jump_net_interface" {
-  name                = "jump_net_interface"
-  location            = var.location
-  resource_group_name = var.resource_group_name
+  name                  = "jump_net_interface"
+  location              = var.location
+  resource_group_name   = var.resource_group_name
 
   ip_configuration {
     name                          = "external"
