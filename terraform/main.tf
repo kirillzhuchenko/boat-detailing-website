@@ -55,7 +55,6 @@ module "lb1" {
 module "scale_set1" {
   source              = "./modules/scale_set"
   scale_set_name      = "vmfleet"
-  # first_public_key    = var.first_public_key
   first_public_key    = file("~/.ssh/id_ed25519.pub")
   resource_group_name = module.res_group.resource_group_name
   location            = module.res_group.location
@@ -65,14 +64,23 @@ module "scale_set1" {
 }
 
 module "jump_host_vm" {
-  source           = "./modules/jump_host_vm"
-  # first_public_key = var.first_public_key
+  source              = "./modules/jump_host_vm"
   first_public_key    = file("~/.ssh/id_ed25519.pub")
   resource_group_name = module.res_group.resource_group_name
   location            = module.res_group.location
   pub_subnet_jump     = module.vnet1.pub_subnet_jump
   pub_subnet_jump_id  = module.vnet1.pub_subnet_jump_id
 }
+
+module "gateway" {
+  source                       = "./modules/gateway"
+  resource_group_name          = module.res_group.resource_group_name
+  location                     = module.res_group.location
+  azurerm_virtual_network_name = module.vnet1.azurerm_virtual_network_name
+  priv_subnet_app_id           = module.vnet1.priv_subnet_app_id
+  gateway_subnet               = module.vnet1.gateway_subnet
+}
+
 
 # resource "azurerm_resource_group" "az_res_gr" {
 #   location = var.location

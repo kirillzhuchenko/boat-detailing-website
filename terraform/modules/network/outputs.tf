@@ -18,6 +18,10 @@ output "pub_subnet_jump" {
   value = azurerm_subnet.pub_subnet_jump.address_prefixes
 }
 
+output "gateway_subnet" {
+  value = azurerm_subnet.gateway_subnet.address_prefixes
+}
+
 output "azurerm_virtual_network_name" {
   value = azurerm_virtual_network.vnet.name
 }

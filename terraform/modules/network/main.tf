@@ -17,6 +17,13 @@ resource "azurerm_virtual_network" "vnet" {
   address_space       = var.vnet_addr
 }
 
+resource "azurerm_subnet" "gateway_subnet" {
+  name                 = "gateway_subnet"
+  resource_group_name  = var.resource_group_name
+  virtual_network_name = azurerm_virtual_network.vnet.name
+  address_prefixes     = var.gateway_subnet
+}
+
 resource "azurerm_subnet" "pub_subnet_jump" {
   name                 = "pub_sub_jump"
   resource_group_name  = var.resource_group_name
@@ -31,39 +38,6 @@ resource "azurerm_subnet" "priv_subnet_app" {
   address_prefixes                = var.priv_subnet_app
   default_outbound_access_enabled = false
 }
-
-# Think if public RT has to be customized or not
-resource "azurerm_route_table" "pub_rt_jump_host" {
-  location            = var.location
-  name                = "pub_rt_jump_host"
-  resource_group_name = var.resource_group_name
-
-  # route {
-  #   name           = "external"
-  #   address_prefix = "0.0.0.0/0"
-  #   next_hop_type  = var.pub_rt_hop_type # Internet
-  # }
-}
-
-# Think if private RT has to be customized or not
-resource "azurerm_route_table" "priv_rt_app" {
-  location            = var.location
-  name                = "priv_rt_app"
-  resource_group_name = var.resource_group_name
-}
-
-resource "azurerm_subnet_route_table_association" "pub_jump_host" {
-  route_table_id = azurerm_route_table.pub_rt_jump_host.id
-  subnet_id      = azurerm_subnet.pub_subnet_jump.id
-}
-
-resource "azurerm_subnet_route_table_association" "priv_app" {
-  route_table_id = azurerm_route_table.priv_rt_app.id
-  subnet_id      = azurerm_subnet.priv_subnet_app.id
-}
-
-
-
 
 
 # Network Security Group
@@ -132,7 +106,7 @@ resource "azurerm_network_security_group" "priv_sgr_app" {
   # Block direct outbound to the internet
   security_rule {
     name                       = "deny_outbound_traffic"
-    priority                   = 100
+    priority                   = 110
     direction                  = "Outbound"
     access                     = "Deny"
     protocol                   = "*"
@@ -140,6 +114,20 @@ resource "azurerm_network_security_group" "priv_sgr_app" {
     destination_port_range     = "*"
     source_address_prefix      = "*"
     destination_address_prefix = "Internet"
+  }
+
+  # Outbound 80/443 only, needed for apt and Docker pulls via the NAT gateway.
+  #trivy:ignore:AZU-0051:exp:2027-06-01
+  security_rule {
+    name                        = "allow_outbound_web"
+    priority                    = 100
+    direction                   = "Outbound"
+    access                      = "Allow"
+    protocol                    = "Tcp"
+    source_port_range           = "*"
+    destination_port_ranges     = ["80", "443"]
+    source_address_prefix       = "*"
+    destination_address_prefix  = "Internet"
   }
 }
 
