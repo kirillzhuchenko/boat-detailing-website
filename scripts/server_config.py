@@ -1,13 +1,14 @@
 import os
+import re
 import subprocess
 
 BASE_DIR         = os.path.dirname(os.path.abspath(__file__)) # abs path to the script
+TF_WORKDIR       = os.path.abspath(os.path.join(BASE_DIR, "..", "terraform")) # relative path to TF project
+ANSIBLE_WORKDIR  = os.path.abspath(os.path.join(BASE_DIR, "..", "ansible")) # relative path to Ansible project
 
 VENV_BIN         = os.path.abspath(os.path.join(BASE_DIR, "..", "app", ".venv", "bin"))
 ANSIBLE_PLAYBOOK = os.path.join(VENV_BIN, "ansible-playbook")
-
-TF_WORKDIR       = os.path.abspath(os.path.join(BASE_DIR, "..", "terraform")) # relative path to TF project
-ANSIBLE_WORKDIR  = os.path.abspath(os.path.join(BASE_DIR, "..", "ansible")) # relative path to Ansible project
+INVENTORY        = os.path.join(ANSIBLE_WORKDIR, 'inventory', 'dev', 'inventory.ini')
 
 # Run terraform validate
 subprocess.run(
@@ -38,7 +39,16 @@ jh_pub_ip = subprocess.run(
 
 # Write JumpHost public ip address to jump_host_addr.txt file
 with open(f'{ANSIBLE_WORKDIR}/inventory/dev/jump_host_addr.txt', 'w') as f:
-    print(jh_pub_ip.stdout, file=f)
+    print(jh_pub_ip.stdout)
+
+# Clear known hosts
+with open(INVENTORY) as f:
+    app_ips = re.findall(r'ansible_host="?([\d.]+)"?', f.read())
+for ip in app_ips:
+    subprocess.run(
+        ["ssh-keygen", "-R", ip],
+        check=False
+    )
 
 # Run Ansible playbook
 subprocess.run(
