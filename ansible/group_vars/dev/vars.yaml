@@ -9,4 +9,4 @@ username: "azureuser"
 ansible_user: "azureuser"
 ansible_ssh_common_args: >-
   -o StrictHostKeyChecking=accept-new
-  -o ProxyJump=azureuser@{{ lookup('file', jump_host_file) | trim }}
+  -o ProxyCommand="ssh -W %h:%p -q -o StrictHostKeyChecking=accept-new azureuser@{{ lookup('file', jump_host_file) | trim }}"
