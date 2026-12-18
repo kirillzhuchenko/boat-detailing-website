@@ -8,4 +8,4 @@
     - pgdata_dir
     - compose_file
     - supply_conf_env
-    - supply_static
+#    - supply_static
