@@ -5,6 +5,7 @@
     - install_curl
     - docker
     - uninstall_curl
+    - pgdata_dir
     - compose_file
     - supply_conf_env
     - supply_static

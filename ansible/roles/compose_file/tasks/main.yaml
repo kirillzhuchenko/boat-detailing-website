@@ -5,4 +5,4 @@
     group: "{{ username }}"
     owner: "{{ username }}"
     force: true
-    mode: '0500'
+    mode: '0400'

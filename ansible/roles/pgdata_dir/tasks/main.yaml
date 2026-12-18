@@ -1,0 +1,5 @@
+- name: ~/app/pgdata directory exists
+  ansible.builtin.file:
+    path: app/pgdata
+    state: directory
+    mode: '0755'
