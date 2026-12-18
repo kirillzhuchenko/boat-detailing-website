@@ -1,7 +1,7 @@
 - name: Provision docker-compose.yaml file
   ansible.builtin.copy:
     src: "{{ compose_file_src }}"
-    dest: docker-compose/
+    dest: app/docker-compose/
     group: "{{ username }}"
     owner: "{{ username }}"
     force: true
