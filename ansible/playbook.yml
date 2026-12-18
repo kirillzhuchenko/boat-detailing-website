@@ -4,6 +4,7 @@
   roles:
     - install_curl
     - docker
+    - uninstall_curl
     - compose_file
     - supply_conf_env
-    - uninstall_curl
+    - supply_static

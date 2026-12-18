@@ -7,7 +7,10 @@ Roles list:
     - compose_file    - copying docker-compose directory to the remote server
     - docker          - installs docker on a remote host
     - install_curl    - installs curl to interact with the internet
-    - supply_conf_env - supply nginx.conf and .env files to the remote server
     - uninstall_curl  - uninstall curl to reduce the attack surface on a remote server
+    - supply_conf_env - supply nginx.conf and .env files to the remote server
+    - supply_static   - supply static files such us images
 
 ansible.cfg contains a path to the vault key.
+
+Images are supplied to the servers directly without provisioning a dedicated server for static files due to financial limitations and small size of the project.
