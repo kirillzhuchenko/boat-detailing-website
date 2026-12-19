@@ -1,5 +1,5 @@
-- name: ~/app/pgdata directory exists
+- name: Ensure ~/app/pgdata directory exists
   ansible.builtin.file:
-    path: app/pgdata
+    path: "/home/{{ username }}/app/pgdata"
     state: directory
     mode: '0755'
