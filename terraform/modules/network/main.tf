@@ -17,11 +17,11 @@ resource "azurerm_virtual_network" "vnet" {
   address_space       = var.vnet_addr
 }
 
-resource "azurerm_subnet" "gateway_subnet" {
+resource "azurerm_subnet" "nat_gateway_subnet" {
   name                 = "gateway_subnet"
   resource_group_name  = var.resource_group_name
   virtual_network_name = azurerm_virtual_network.vnet.name
-  address_prefixes     = var.gateway_subnet
+  address_prefixes     = var.nat_gateway_subnet
 }
 
 resource "azurerm_subnet" "pub_subnet_jump" {
@@ -74,6 +74,22 @@ resource "azurerm_network_security_group" "priv_sgr_app" {
     source_port_range          = "*"
     destination_port_range     = var.app_port # app port
     source_address_prefix      = "AzureLoadBalancer"
+    destination_address_prefix = "*"
+  }
+
+  # Allow http traffic from the internet
+  # Public web traffic arrives via the Standard LB, which preserves client IPs,
+  # so the app NSG must allow Internet -> app port. Only port 80 is opened.
+  #trivy:ignore:AZU-0047:exp:2027-06-01
+  security_rule {
+    name                       = "allow_http_from_internet"
+    priority                   = 120
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = var.def_protocol
+    source_port_range          = "*"
+    destination_port_range     = var.app_port
+    source_address_prefix      = "Internet"
     destination_address_prefix = "*"
   }
 

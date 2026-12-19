@@ -7,7 +7,7 @@ variable "location" {
 }
 
 variable "app_port" {
-  default = "5000"
+  default = "80"
   type = string
 }
 
