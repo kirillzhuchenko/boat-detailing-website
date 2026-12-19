@@ -1,7 +1,7 @@
 - name: Provision nginx.conf and .env files
   ansible.builtin.copy:
     src: "{{ nginx_conf_src }}"
-    dest: docker-compose/nginx.conf
+    dest: app/docker-compose/nginx.conf
     group: "{{ username }}"
     owner: "{{ username }}"
     force: true
@@ -10,7 +10,7 @@
 - name: Provision .env file
   ansible.builtin.template:
     src: app_env.j2
-    dest: docker-compose/.env
+    dest: app/docker-compose/.env
     group: "{{ username }}"
     owner: "{{ username }}"
     force: true

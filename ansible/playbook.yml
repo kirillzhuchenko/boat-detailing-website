@@ -4,6 +4,9 @@
   roles:
     - install_curl
     - docker
+    - uninstall_curl
+    - pgdata_dir
     - compose_file
     - supply_conf_env
-    - uninstall_curl
+    - supply_static
+    - compose_up
