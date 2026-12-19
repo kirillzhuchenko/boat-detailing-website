@@ -19,7 +19,7 @@ output "pub_subnet_jump" {
 }
 
 output "gateway_subnet" {
-  value = azurerm_subnet.gateway_subnet.address_prefixes
+  value = azurerm_subnet.nat_gateway_subnet.address_prefixes
 }
 
 output "azurerm_virtual_network_name" {

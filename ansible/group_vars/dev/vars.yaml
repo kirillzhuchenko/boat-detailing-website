@@ -4,9 +4,10 @@ compose_file_src: "{{ project_root_dir }}/docker-compose/docker-compose.yaml"
 nginx_conf_src: "{{ project_root_dir }}/docker-compose/nginx.conf"
 env_src: "{{ project_root_dir }}/app/.env"
 jump_host_file: "{{ playbook_dir }}/inventory/dev/jump_host_addr.txt"
+images_dir_src: "{{ project_root_dir }}/app/src/frontend/static/images/"
 username: "azureuser"
 
 ansible_user: "azureuser"
 ansible_ssh_common_args: >-
   -o StrictHostKeyChecking=accept-new
-  -o ProxyJump=azureuser@{{ lookup('file', jump_host_file) | trim }}
+  -o ProxyCommand="ssh -W %h:%p -q -o StrictHostKeyChecking=accept-new azureuser@{{ lookup('file', jump_host_file) | trim }}"

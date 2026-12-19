@@ -21,4 +21,4 @@ Current traffic chain of the project is as follows:
 Client → Azure LB → Ingress controller (NGINX) → Service → Pod → DB
 
 Resource Visualization diagram:
-![WestUS_2.jpg](./pics/WestUS_2.jpg)
+![westus3.jpg](./pics/westus3.jpg)
