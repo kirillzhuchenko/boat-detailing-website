@@ -46,3 +46,19 @@
     name: docker
     state: started
     enabled: yes
+
+- name: Create the docker group
+  ansible.builtin.group:
+    name: docker
+    state: present
+  become: true
+
+- name: Add the user to the docker group
+  ansible.builtin.user:
+    name: "{{ ansible_user }}"
+    groups: docker
+    append: true
+  become: true
+
+- name: Reconnect so the new group applies
+  ansible.builtin.meta: reset_connection

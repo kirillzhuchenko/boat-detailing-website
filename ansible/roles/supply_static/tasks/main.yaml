@@ -1,0 +1,9 @@
+- name: Provision images
+  ansible.builtin.copy:
+    src: "{{ images_dir_src }}"
+    dest: "/home/{{ username }}/app/src/frontend/static/images"
+    owner: "{{ username }}"
+    group: "{{ username }}"
+    mode: '0644'
+    directory_mode: '0755'
+    force: true
