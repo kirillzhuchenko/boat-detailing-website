@@ -22,7 +22,7 @@ variable "priv_subnet_db" {
   default = ["10.0.3.0/24"]
 }
 
-variable "gateway_subnet" {
+variable "nat_gateway_subnet" {
   default = ["10.0.1.0/28"]
 }
 
