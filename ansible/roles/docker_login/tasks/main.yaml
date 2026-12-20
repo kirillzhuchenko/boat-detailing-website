@@ -1,0 +1,4 @@
+- name: Log into DockerHub
+  community.docker.docker_login:
+    username: docker
+    password: rekcod
