@@ -1,7 +1,7 @@
 services:
 
   web:
-    image: nginx:1.31.8
+    image: dhi.io/nginx:1-alpine3.23@sha256:13ec2c127f024b9a53dbdd802d096e719ebe8b22ad8df1c7110cee995aa40994
     ports:
       - "80:80"
       - "443:443"
@@ -65,6 +65,71 @@ services:
       timeout: 5s
       retries: 5
 
+  node-exporter:
+    image: dhi.io/node-exporter:1-alpine3.23@sha256:9797bf77f085ee1aab935fd9ed863bf923efe65f10a34e10fb86b897c4101091
+    container_name: node-exporter
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    command:
+      - --path.rootfs=/host
+#      - --web.listen-address=127.0.0.1:9100
+      - --web.listen-address=172.17.0.1:9100
+    volumes:
+      - /:/host:ro,rslave
+
+  promtail:
+    image: grafana/promtail:3.6.11@sha256:a761cb834cfaeee29745440d4884d6748f0a08d8f68928db1d707018c1dcfbe9
+    container_name: promtail
+    ports:
+      - "9080:9080"
+    networks:
+      - monitoring
+    volumes:
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ../monitoring/promtail/promtail_config.yaml:/etc/promtail/config.yaml
+    command: -config.file=/etc/promtail/config.yaml
+    privileged: true
+
+  loki:
+    image: dhi.io/loki:2@sha256:e877f4c186ac26d13375e4ae9ddaf594c682e585a9cfb4d4a73028dfb9e24f9c
+    container_name: loki
+    ports:
+      - "3100:3100"
+    networks:
+      - monitoring
+    volumes:
+      - ../monitoring/loki/loki_config.yaml:/etc/loki/local-config.yaml
+
+  prometheus:
+    image: dhi.io/prometheus:3.17@sha256:5b4beb4b7d371c60b08712cc6ec2a548620212421ff49e89fc1ba9cbef1af6be
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - monitoring
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ../monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheusdata:/prometheus
+
+  grafana:
+    image: dhi.io/grafana:13.1@sha256:dc069a70f9b9afa010b87676179e59d9a05d8c167fd2110104ca8bb923f4778c
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - monitoring
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ../monitoring/grafana/datasources.yaml:/etc/grafana/provisioning/datasources/datasources.yaml
+      - grafanadata:/var/lib/grafana
+
+
 volumes:
   db-data:
     name: "db-data"
@@ -81,11 +146,19 @@ volumes:
       o: bind
       device: ${STATIC_FOLDER}
 
+  grafanadata:
+    name: "grafanadata"
+
+  prometheusdata:
+    name: "prometheusdata"
+
 
 networks:
   frontend:
     driver: bridge
   backend:
+    driver: bridge
+  monitoring:
     driver: bridge
 
 
