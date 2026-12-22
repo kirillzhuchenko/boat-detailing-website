@@ -1,0 +1,9 @@
+- name: Provision docker-compose.yaml file
+  ansible.builtin.copy:
+    src: "{{ monitoring_dir_src }}"
+    dest: app/
+    group: "{{ username }}"
+    owner: "{{ username }}"
+    mode: '0644'
+    directory_mode: '0755'
+    force: true
