@@ -5,7 +5,10 @@ nginx_conf_src: "{{ project_root_dir }}/docker-compose/nginx.conf"
 env_src: "{{ project_root_dir }}/app/.env"
 jump_host_file: "{{ playbook_dir }}/inventory/dev/jump_host_addr.txt"
 images_dir_src: "{{ project_root_dir }}/app/src/frontend/static/images/"
+monitoring_dir_src: "{{ project_root_dir }}/monitoring"
 username: "azureuser"
+dokcerhub_user: "{{ VAULT_DOCKERHUB_USER }}"
+dockerhub_pass: "{{ VAULT_DOCKERHUB_PASS }}"
 
 ansible_user: "azureuser"
 ansible_ssh_common_args: >-

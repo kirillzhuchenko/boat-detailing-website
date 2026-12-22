@@ -5,7 +5,7 @@
     group: "{{ username }}"
     owner: "{{ username }}"
     force: true
-    mode: '0400'
+    mode: '0644'
 
 - name: Provision .env file
   ansible.builtin.template:
