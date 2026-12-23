@@ -1,0 +1,24 @@
+- name: Create the agents directory
+  ansible.builtin.file:
+    path: "/home/{{ username }}/agents"
+    state: directory
+    owner: "{{ username }}"
+    group: "{{ username }}"
+    mode: '0755'
+
+- name: Provision agent config files
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/home/{{ username }}/agents/{{ item }}"
+    owner: "{{ username }}"
+    group: "{{ username }}"
+    mode: '0644'
+  loop:
+    - docker-compose.yaml
+    - promtail.yaml
+  register: agent_configs
+
+- name: Start node exporter and Promtail
+  ansible.builtin.command:
+    chdir: "/home/{{ username }}/agents"
+    cmd: "docker compose up -d {{ '--force-recreate' if agent_configs is changed else '' }}"
