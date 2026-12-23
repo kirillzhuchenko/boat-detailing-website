@@ -7,7 +7,8 @@ include_vm_resource_groups:
 plain_host_names: true
 
 hostvar_expressions:
-  ansible_host: private_ipv4_addresses[0]
+  ansible_host: (public_ipv4_address + private_ipv4_addresses) | first
 
 conditional_groups:
   dev: "'vmfleet' in name"
+  monitoring: "name == 'jump-host'"
