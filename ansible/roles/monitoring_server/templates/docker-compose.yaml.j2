@@ -1,6 +1,6 @@
 services:
   loki:
-    image: grafana/loki:3.7.8
+    image: dhi.io/loki:2@sha256:e877f4c186ac26d13375e4ae9ddaf594c682e585a9cfb4d4a73028dfb9e24f9c
     command: -config.file=/etc/loki/config.yaml
     restart: unless-stopped
     ports:
@@ -10,16 +10,19 @@ services:
       - lokidata:/loki
 
   prometheus:
-    image: prom/prometheus:v3.17.0
+    image: dhi.io/prometheus:3.17@sha256:5b4beb4b7d371c60b08712cc6ec2a548620212421ff49e89fc1ba9cbef1af6be
     restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "127.0.0.1:9090:9090"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./rules:/etc/prometheus/rules:ro
       - prometheusdata:/prometheus
 
   grafana:
-    image: grafana/grafana:13.3.3
+    image: dhi.io/grafana:13.1@sha256:dc069a70f9b9afa010b87676179e59d9a05d8c167fd2110104ca8bb923f4778c
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"  # SSH tunnel only

@@ -9,3 +9,6 @@ scrape_configs:
         labels:
           instance: "{{ host }}"
 {% endfor %}
+
+rule_files:
+  - ./rules/*.yaml
