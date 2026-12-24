@@ -50,5 +50,5 @@ variable "vnet_name" {
 }
 
 variable "admin_pub_ip" {
-  default = "73.254.141.118"
+  default = "67.168.2.231"
 }

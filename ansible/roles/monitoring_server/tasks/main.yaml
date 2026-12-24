@@ -1,0 +1,36 @@
+- name: Create the monitoring directory
+  ansible.builtin.file:
+    path: "{{ monitoring_dir }}"
+    state: directory
+    owner: "{{ username }}"
+    group: "{{ username }}"
+    mode: '0755'
+
+- name: Provision monitoring config files
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ monitoring_dir }}/{{ item }}"
+    owner: "{{ username }}"
+    group: "{{ username }}"
+    mode: '0644'
+  loop:
+    - docker-compose.yaml
+    - loki.yaml
+    - prometheus.yml
+    - datasources.yaml
+  register: configs
+
+- name: Provision the Grafana admin password
+  ansible.builtin.copy:
+    content: "gf_admin_pass='{{ VAULT_GRAFANA_ADMIN_PASSWORD }}'\n"
+    dest: "{{ monitoring_dir }}/grafana.env"
+    owner: "{{ username }}"
+    group: "{{ username }}"
+    mode: '0400'
+  no_log: true
+  register: secret
+
+- name: Start the monitoring stack
+  ansible.builtin.command:
+    chdir: "{{ monitoring_dir }}"
+    cmd: "docker compose up -d {{ '--force-recreate' if (configs is changed or secret is changed) else '' }}"

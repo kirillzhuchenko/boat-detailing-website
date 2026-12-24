@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: node
+    static_configs:
+{% for host in groups['dev'] %}
+      - targets: ["{{ hostvars[host].private_ipv4_addresses[0] }}:9100"]
+        labels:
+          instance: "{{ host }}"
+{% endfor %}

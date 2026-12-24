@@ -1,0 +1,7 @@
+---
+username: "azureuser"
+ansible_user: "azureuser"
+ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
+monitoring_dir: "/home/{{ username }}/monitoring"
+dokcerhub_user: "{{ VAULT_DOCKERHUB_USER }}"
+dockerhub_pass: "{{ VAULT_DOCKERHUB_PASS }}"

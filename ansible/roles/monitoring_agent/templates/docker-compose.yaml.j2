@@ -1,0 +1,23 @@
+services:
+  node-exporter:
+    image: dhi.io/node-exporter:1-alpine3.23@sha256:9797bf77f085ee1aab935fd9ed863bf923efe65f10a34e10fb86b897c4101091
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    command:
+      - --path.rootfs=/host
+      - --web.listen-address={{ private_ipv4_addresses[0] }}:9100
+    volumes:
+      - /:/host:ro,rslave
+
+  promtail:
+    image: grafana/promtail:3.6.11@sha256:a761cb834cfaeee29745440d4884d6748f0a08d8f68928db1d707018c1dcfbe9
+    restart: unless-stopped
+    command: -config.file=/etc/promtail/config.yaml
+    volumes:
+      - ./promtail.yaml:/etc/promtail/config.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - positions:/var/lib/promtail
+
+volumes:
+  positions:

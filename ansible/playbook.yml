@@ -1,12 +1,26 @@
+- name: Conf monitoring server on the jump host
+  hosts: monitoring
+  become: yes
+  roles:
+    - install_curl
+    - docker_install
+    - uninstall_curl
+    - docker_login
+    - monitoring_server
+    - docker_logout
+
 - name: Conf remote server
   hosts: dev
   become: yes
   roles:
     - install_curl
-    - docker
+    - docker_install
     - uninstall_curl
     - pgdata_dir
     - compose_file
     - supply_conf_env
     - supply_static
+    - docker_login
+    - monitoring_agent
     - compose_up
+    - docker_logout
