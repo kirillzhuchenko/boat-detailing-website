@@ -91,6 +91,12 @@ jobs:
   trivy:
     name: Trivy filesystem scan
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        folder:
+          - ./app
+          - ./scripts
 
     steps:
       - name: Checkout code
@@ -100,7 +106,7 @@ jobs:
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 #v0.36.0
         with:
           scan-type: 'fs'
-          scan-ref: app
+          scan-ref: ${{ matrix.folder }}
           trivy-config: configs/trivy-fs-config.yaml
           version: 'v0.76.2'
           severity: 'CRITICAL'
