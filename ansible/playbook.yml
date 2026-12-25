@@ -5,6 +5,7 @@
     - install_curl
     - docker_install
     - uninstall_curl
+    - supply_recording_rules
     - docker_login
     - monitoring_server
     - docker_logout
