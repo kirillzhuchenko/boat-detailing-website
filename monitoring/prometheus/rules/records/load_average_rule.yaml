@@ -1,5 +1,5 @@
 groups:
-  - name: Load average 1m
+  - name: Load average
     rules:
       - record: instance:node_load1_per_cpu:ratio
         expr: |

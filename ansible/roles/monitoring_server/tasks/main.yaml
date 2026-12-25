@@ -6,9 +6,9 @@
     group: "{{ username }}"
     mode: '0755'
 
-- name: Create the rules directory
+- name: Create the records directory
   ansible.builtin.file:
-    path: "{{ monitoring_dir }}/rules"
+    path: "{{ monitoring_dir }}/rules/recording"
     state: directory
     owner: "{{ username }}"
     group: "{{ username }}"
@@ -29,16 +29,16 @@
     - datasources.yaml
   register: configs
 
-- name: Provision recording rules files
+- name: Provision recording rule files
   ansible.builtin.template:
     src: "{{ item }}.j2"
-    dest: "{{ monitoring_dir }}/rules/{{ item }}"
+    dest: "{{ monitoring_dir }}/rules/recording/{{ item }}"
     owner: "{{ username }}"
     group: "{{ username }}"
     mode: '0644'
   loop:
     - load_average_rule.yaml
-  register: rules
+  register: recording
 
 
 - name: Provision the Grafana admin password
