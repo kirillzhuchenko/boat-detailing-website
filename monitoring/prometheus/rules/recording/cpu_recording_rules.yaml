@@ -18,3 +18,11 @@ groups:
           1 - avg without (cpu, mode) (
             rate(node_cpu_seconds_total{job="node", mode="idle"}[5m])
           )
+
+  - name: node_iowait
+    rules:
+      - record: instance:node_cpu_iowait:ratio_rate5m
+        expr: |
+          avg without (cpu, mode) (
+            rate(node_cpu_seconds_total{job="node", mode="iowait"}[5m])
+          )

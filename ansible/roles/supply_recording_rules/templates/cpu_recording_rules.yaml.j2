@@ -9,12 +9,20 @@ groups:
           )
           / on(instance, job) group_left()
           count without (cpu, mode) (node_cpu_seconds_total{job="node", mode="idle"})
-          
-  # 0 means busy, 1 means idle        
+
+  # 0 means busy, 1 means idle
   - name: node_cpu_utilization
     rules:
       - record: instance:node_cpu_utilization:rate5m
         expr: |
           1 - avg without (cpu, mode) (
             rate(node_cpu_seconds_total{job="node", mode="idle"}[5m])
+          )
+
+  - name: node_iowait
+    rules:
+      - record: instance:node_cpu_iowait:ratio_rate5m
+        expr: |
+          avg without (cpu, mode) (
+            rate(node_cpu_seconds_total{job="node", mode="iowait"}[5m])
           )
