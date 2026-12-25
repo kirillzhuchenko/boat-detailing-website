@@ -18,10 +18,9 @@
     - docker_install
     - uninstall_curl
     - pgdata_dir
-    - compose_file
     - supply_conf_env
     - supply_static
     - docker_login
     - monitoring_agent
-    - compose_up
+    - compose_deploy_and_run
     - docker_logout
