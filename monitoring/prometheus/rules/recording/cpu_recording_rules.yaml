@@ -1,0 +1,20 @@
+groups:
+  - name: node_load
+    rules:
+      - record: instance:node_load_per_cpu:ratio
+        expr: |
+          label_replace(
+            {__name__=~"node_load(1|5|15)", job="node"},
+            "interval", "${1}m", "__name__", "node_load(1|5|15)"
+          )
+          / on(instance, job) group_left()
+          count without (cpu, mode) (node_cpu_seconds_total{job="node", mode="idle"})
+
+  # 0 means busy, 1 means idle
+  - name: node_cpu_utilization
+    rules:
+      - record: instance:node_cpu_utilization:rate5m
+        expr: |
+          1 - avg without (cpu, mode) (
+            rate(node_cpu_seconds_total{job="node", mode="idle"}[5m])
+          )

@@ -14,8 +14,7 @@
     group: "{{ username }}"
     mode: '0644'
   loop:
-    - load_average_rule.yaml
-    - cpu_util_rule.yaml
+    - cpu_recording_rules.yaml
   register: recording
 
 - name: Start the monitoring stack

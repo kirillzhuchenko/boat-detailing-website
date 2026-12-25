@@ -1,8 +1,0 @@
-groups:
-  - name: node_cpu_utilization
-    rules:
-      - record: instance:node_cpu_utilization:rate5m
-        expr: |
-          1 - avg without (cpu, mode) (
-            rate(node_cpu_seconds_total{job="node", mode="idle"}[5m])
-          )
