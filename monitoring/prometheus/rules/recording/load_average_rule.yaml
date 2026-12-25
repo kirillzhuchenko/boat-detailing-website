@@ -1,22 +1,23 @@
 groups:
-  - name: Load average
+  - name: node_load
     rules:
       - record: instance:node_load1_per_cpu:ratio
         expr: |
           node_load1{job="node"}
-          / count without (cpu, mode) (node_cpu_seconds_total{job="node", mode="idle"})
+          / 
+          count without (cpu, mode) (node_cpu_seconds_total{job="node", mode="idle"})
 
       - record: instance:node_load5_per_cpu:ratio
         expr: |
           node_load5{job="node"}
-          / count without (cpu, mode) (node_cpu_seconds_total{job="node", mode="idle"})
+          / 
+          count without (cpu, mode) (node_cpu_seconds_total{job="node", mode="idle"})
 
       - record: instance:node_load15_per_cpu:ratio
         expr: |
           node_load15{job="node"}
-          / count without (cpu, mode) (node_cpu_seconds_total{job="node", mode="idle"})
-    
-
+          / 
+          count without (cpu, mode) (node_cpu_seconds_total{job="node", mode="idle"})
 
 
 #      CPU: utilization, load average, and I/O wait or steal time (on VMs).
