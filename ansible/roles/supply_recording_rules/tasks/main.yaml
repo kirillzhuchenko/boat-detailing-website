@@ -15,6 +15,7 @@
     mode: '0644'
   loop:
     - cpu_recording_rules.yaml
+    - memory_recording_rules.yaml
   register: recording
 
 - name: Start the monitoring stack
