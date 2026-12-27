@@ -1,0 +1,35 @@
+groups:
+  - name: node_network
+    rules:
+      - record: instance:node_network_receive_bits:rate5m
+        expr: |
+          8 * rate(node_network_receive_bytes_total{job="node", device!~"lo|veth.*|docker.*|br-.*"}[5m])
+
+      - record: instance:node_network_transmit_bits:rate5m
+        expr: |
+          8 * rate(node_network_transmit_bytes_total{job="node", device!~"lo|veth.*|docker.*|br-.*"}[5m])
+
+      - record: instance:node_network_receive_drop:rate5m
+        expr: |
+          rate(node_network_receive_drop_total{job="node", device!~"lo|veth.*|docker.*|br-.*"}[5m])
+
+      - record: instance:node_network_transmit_drop:rate5m
+        expr: |
+          rate(node_network_transmit_drop_total{job="node", device!~"lo|veth.*|docker.*|br-.*"}[5m])
+
+      - record: instance:node_network_receive_errs:rate5m
+        expr: |
+          rate(node_network_receive_errs_total{job="node", device!~"lo|veth.*|docker.*|br-.*"}[5m])
+
+      - record: instance:node_network_transmit_errs:rate5m
+        expr: |
+          rate(node_network_transmit_errs_total{job="node", device!~"lo|veth.*|docker.*|br-.*"}[5m])
+
+      - record: instance:node_tcp_retransmit:percent
+        expr: |
+          100 * rate(node_netstat_Tcp_RetransSegs{job="node"}[5m])
+          / rate(node_netstat_Tcp_OutSegs{job="node"}[5m])
+
+      - record: instance:node_tcp_connections_established
+        expr: |
+          node_netstat_Tcp_CurrEstab{job="node"}

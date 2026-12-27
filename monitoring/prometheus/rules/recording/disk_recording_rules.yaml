@@ -8,6 +8,3 @@ groups:
             / 
             node_filesystem_size_bytes{job="node", fstype!~"tmpfs|overlay|squashfs|ramfs"}
           ))
-
-
-          
