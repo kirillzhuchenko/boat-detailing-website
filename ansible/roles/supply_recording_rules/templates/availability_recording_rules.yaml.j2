@@ -1,0 +1,9 @@
+  - name: node_availability
+    rules:
+      - record: instance:node_uptime_seconds
+        expr: |
+          time() - node_boot_time_seconds{job="node"}
+
+      - record: instance:node_up:avg5m
+        expr: |
+          avg_over_time(up{job="node"}[5m])
