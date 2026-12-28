@@ -18,6 +18,7 @@
     - memory_recording_rules.yaml
     - disk_recording_rules.yaml
     - network_recording_rules.yaml
+    - availability_recording_rues.yaml
   register: recording
 
 - name: Start the monitoring stack

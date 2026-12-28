@@ -1,12 +1,10 @@
 groups:
-  - name: node_available_ram
+  - name: node_memory
     rules:
       - record: instance:node_available_ram:rate5m
         expr: |
           node_memory_MemAvailable_bytes{job="node"}
 
-  - name: node_used_ram_percent
-    rules:
       - record: instance:node_memory_used:percent
         expr: |
           100 * (1 - (
@@ -14,8 +12,6 @@ groups:
             / node_memory_MemTotal_bytes{job="node"}
           ))
 
-  - name: node_oom_kill
-    rules:
       - record: instance:node_oom_kill:rate5m
         expr: |
           rate(node_vmstat_oom_kill{job="node"})[5m])

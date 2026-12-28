@@ -1,3 +1,4 @@
+groups:
   - name: node_availability
     rules:
       - record: instance:node_uptime_seconds
