@@ -8,3 +8,6 @@ scrape_configs:
       - targets: ["host.docker.internal:9100"]
         labels:
           instance: boat-detailing-server
+
+rule_files:
+  - ./rules/*.yaml

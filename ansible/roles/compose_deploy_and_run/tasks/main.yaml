@@ -1,0 +1,16 @@
+- name: Provision docker-compose.yaml file
+  ansible.builtin.copy:
+    src: "{{ compose_file_src }}"
+    dest: app/docker-compose/
+    group: "{{ username }}"
+    owner: "{{ username }}"
+    force: true
+    mode: '0644'
+  register: supply
+
+- name: Ensure docker-compose.yaml is up and running
+  ansible.builtin.command:
+    chdir: "/home/{{ username }}/app/docker-compose"
+    cmd: "docker compose up -d {{ '--force-recreate' if (supply is changed) else '' }}"
+
+

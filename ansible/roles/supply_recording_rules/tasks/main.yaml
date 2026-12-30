@@ -1,0 +1,27 @@
+- name: Create the records directory
+  ansible.builtin.file:
+    path: "{{ monitoring_dir }}/rules/recording"
+    state: directory
+    owner: "{{ username }}"
+    group: "{{ username }}"
+    mode: '0755'
+
+- name: Provision recording rule files
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ monitoring_dir }}/rules/recording/{{ item }}"
+    owner: "{{ username }}"
+    group: "{{ username }}"
+    mode: '0644'
+  loop:
+    - cpu_recording_rules.yaml
+    - memory_recording_rules.yaml
+    - disk_recording_rules.yaml
+    - network_recording_rules.yaml
+    - availability_recording_rules.yaml
+  register: recording
+
+- name: Start the monitoring stack
+  ansible.builtin.command:
+    chdir: "{{ monitoring_dir }}"
+    cmd: "docker compose up -d {{ '--force-recreate' if (recording is changed) else '' }}"

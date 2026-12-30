@@ -1,0 +1,10 @@
+groups:
+  - name: node_disk
+    rules:
+      - record: instance:node_filesystem_used:percent
+        expr: |
+          100 * (1 - (
+            node_filesystem_avail_bytes{job="node", fstype!~"tmpfs|overlay|squashfs|ramfs"}
+            /
+            node_filesystem_size_bytes{job="node", fstype!~"tmpfs|overlay|squashfs|ramfs"}
+          ))

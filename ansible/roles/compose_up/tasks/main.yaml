@@ -1,4 +1,0 @@
-- name: Ensure docker-compose.yaml is up and running
-  ansible.builtin.command:
-    chdir: "/home/{{ username }}/app/docker-compose"
-    cmd: docker compose up -d

@@ -1,0 +1,6 @@
+#      CPU: utilization, load average, and I/O wait or steal time (on VMs).
+#      Memory: used and available RAM, swap activity, and out-of-memory kills.
+#      Disk: space and inode usage, IOPS, throughput, and read/write latency.
+#      Network: bandwidth in and out, packet loss, errors, and open connections.
+#      Availability: uptime, health check results, and whether key processes are running.
+#      Application: request rate, error rate, response time (especially p95 and p99), and queue depth.
