@@ -1,5 +1,7 @@
 groups:
   - name: node_memory
+    labels:
+      rule_group: node_cpu
     rules:
       - record: instance:node_available_ram:rate5m
         expr: |
