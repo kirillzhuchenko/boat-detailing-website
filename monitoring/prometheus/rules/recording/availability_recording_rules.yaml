@@ -1,7 +1,7 @@
 groups:
   - name: node_availability
     labels:
-      rule_group: node_cpu
+      rule_group: node_availability
     rules:
       - record: instance:node_uptime_seconds
         expr: |

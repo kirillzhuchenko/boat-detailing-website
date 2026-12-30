@@ -1,7 +1,7 @@
 groups:
   - name: node_disk
     labels:
-      rule_group: node_cpu
+      rule_group: node_disk
     rules:
       - record: instance:node_filesystem_used:percent
         expr: |
