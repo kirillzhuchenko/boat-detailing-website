@@ -14,6 +14,9 @@ groups:
             / node_memory_MemTotal_bytes{job="node"}
           ))
 
-#      - record: instance:node_oom_kill:rate5m
-#        expr: |
-#          rate(node_vmstat_oom_kill{job="node"})[5m])
+      - record: instance:node_swappiness:rate5m
+        expr: rate(node_vmstat_pswpin{job="node"}[5m]) + rate(node_vmstat_pswpout{job="node"}[5m])
+
+      - record: instance:node_oom_kill:rate5m
+        expr: |
+          rate(node_vmstat_oom_kill{job="node"}[5m])
