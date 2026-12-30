@@ -12,6 +12,3 @@ groups:
             / node_memory_MemTotal_bytes{job="node"}
           ))
 
-      - record: instance:node_oom_kill:rate5m
-        expr: |
-          rate(node_vmstat_oom_kill{job="node"})[5m])

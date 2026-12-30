@@ -1,5 +1,7 @@
 groups:
   - name: node_cpu
+    labels:
+      rule_group: node_cpu
     rules:
       - record: instance:node_load_per_cpu:ratio
         expr: |
@@ -21,3 +23,6 @@ groups:
           avg without (cpu, mode) (
             rate(node_cpu_seconds_total{job="node", mode="iowait"}[5m])
           )
+
+      - record: instance:steal_time:rate5m
+        expr: 100 * avg by (instance, job) (rate(node_cpu_seconds_total{job="node", mode="steal"}[5m]))
