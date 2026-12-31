@@ -14,11 +14,10 @@
     group: "{{ username }}"
     mode: '0644'
   loop:
-    - cpu_recording_rules.yaml
-    - memory_recording_rules.yaml
-    - disk_recording_rules.yaml
-    - network_recording_rules.yaml
-    - availability_recording_rules.yaml
+    - cpu_alerting_rules.yaml
+    - memory_alerting_rules.yaml
+    - disk_alertingg_rules.yaml
+    - network_alerting_rules.yaml
   register: alerts
 
 - name: Start the monitoring stack
