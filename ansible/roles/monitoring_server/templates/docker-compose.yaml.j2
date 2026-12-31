@@ -19,6 +19,7 @@ services:
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./rules/recording:/etc/prometheus/rules/recording:ro
+      - ./rules/alerts:/etc/prometheus/rules/alerts:ro
       - prometheusdata:/prometheus
 
   grafana:

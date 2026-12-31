@@ -10,4 +10,5 @@ scrape_configs:
           instance: boat-detailing-server
 
 rule_files:
-  - ./rules/*.yaml
+  - ./rules/recording/*.yaml
+  - ./rules/alerts/.yaml
