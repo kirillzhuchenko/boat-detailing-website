@@ -7,8 +7,8 @@
     mode: '0755'
 
 - name: Provision alerting rule files
-  ansible.builtin.template:
-    src: "{{ item }}.j2"
+  ansible.builtin.copy:
+    src: "{{ alerting_rules_dir_src }}/{{ item }}"
     dest: "{{ monitoring_dir }}/rules/alerts/{{ item }}"
     owner: "{{ username }}"
     group: "{{ username }}"
@@ -16,9 +16,9 @@
   loop:
     - cpu_alerting_rules.yaml
     - memory_alerting_rules.yaml
-    - disk_alertingg_rules.yaml
+    - disk_alerting_rules.yaml
     - network_alerting_rules.yaml
-    - service_down_alering_rules.yaml
+    - service_down_alerting_rules.yaml
   register: alerts
 
 - name: Start the monitoring stack
