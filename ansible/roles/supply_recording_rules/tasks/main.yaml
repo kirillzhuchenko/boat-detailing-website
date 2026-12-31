@@ -8,7 +8,7 @@
 
 - name: Provision recording rule files
   ansible.builtin.template:
-    src: "{{ item }}.j2"
+    src: "{{ recording_rules_dir_src }}/{{ item }}"
     dest: "{{ monitoring_dir }}/rules/recording/{{ item }}"
     owner: "{{ username }}"
     group: "{{ username }}"
