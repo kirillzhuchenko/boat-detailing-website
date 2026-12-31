@@ -1,0 +1,66 @@
+  - name: node_network
+    rules:
+
+    # Alert for bandwidth >80% of link speed, inbound.
+    - alert: HighNetworkReceive
+      expr: |
+        instance:node_network_receive_bits:rate5m
+        / (8 * (node_network_speed_bytes{job="node"} > 0)) > 0.8
+      for: 15m
+      labels:
+        severity: warning
+      annotations:
+        summary: "High inbound traffic on {{ $labels.instance }}"
+        description: "{{ $labels.device }} on {{ $labels.instance }} is receiving above 80% of link speed (current ratio: {{ $value | humanizePercentage }})."
+
+    # Alert for bandwidth >80% of link speed, outbound.
+    - alert: HighNetworkTransmit
+      expr: |
+        instance:node_network_transmit_bits:rate5m
+        / (8 * (node_network_speed_bytes{job="node"} > 0)) > 0.8
+      for: 15m
+      labels:
+        severity: warning
+      annotations:
+        summary: "High outbound traffic on {{ $labels.instance }}"
+        description: "{{ $labels.device }} on {{ $labels.instance }} is transmitting above 80% of link speed (current ratio: {{ $value | humanizePercentage }})."
+
+    # Alert for dropped packets >10/s for >10 minutes.
+    - alert: NetworkPacketDrops
+      expr: instance:node_network_receive_drop:rate5m + instance:node_network_transmit_drop:rate5m > 10
+      for: 10m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Packet drops on {{ $labels.instance }}"
+        description: "{{ $labels.device }} on {{ $labels.instance }} is dropping packets (current value: {{ $value | humanize }}/s)."
+
+    # Alert for interface errors >10/s for >10 minutes.
+    - alert: NetworkInterfaceErrors
+      expr: instance:node_network_receive_errs:rate5m + instance:node_network_transmit_errs:rate5m > 10
+      for: 10m
+      labels:
+        severity: warning
+      annotations:
+        summary: "Network errors on {{ $labels.instance }}"
+        description: "{{ $labels.device }} on {{ $labels.instance }} has errors (current value: {{ $value | humanize }}/s)."
+
+    # Alert for TCP retransmits >5% for >10 minutes.
+    - alert: HighTcpRetransmits
+      expr: instance:node_tcp_retransmit:percent > 5
+      for: 10m
+      labels:
+        severity: warning
+      annotations:
+        summary: "High TCP retransmits on {{ $labels.instance }}"
+        description: "{{ $labels.instance }} of job {{ $labels.job }} is retransmitting above 5% of segments (current value: {{ $value | humanize }}%)."
+
+    # Alert when the connection tracking table is >80% full.
+    - alert: ConntrackTableNearlyFull
+      expr: node_nf_conntrack_entries{job="node"} / node_nf_conntrack_entries_limit{job="node"} > 0.8
+      for: 5m
+      labels:
+        severity: critical
+      annotations:
+        summary: "Conntrack table nearly full on {{ $labels.instance }}"
+        description: "{{ $labels.instance }} of job {{ $labels.job }} may soon drop new connections (current ratio: {{ $value | humanizePercentage }})."

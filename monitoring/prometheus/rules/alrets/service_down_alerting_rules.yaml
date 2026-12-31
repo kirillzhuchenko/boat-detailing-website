@@ -1,0 +1,23 @@
+groups:
+  - name: service_offline
+    rules:
+
+    # Alert for any instance that is unreachable for >1 minutes.
+    - alert: InstanceDown
+      expr: up == 0
+      for: 1m
+      labels:
+        severity: critical
+      annotations:
+        summary: "Instance {{ $labels.instance }} down"
+        description: "{{ $labels.instance }} of job {{ $labels.job }} has been down for more than 1 minute."
+
+    # Alert if the whole node job has vanished (up == 0 cannot catch this).
+    - alert: NodeJobMissing
+      expr: absent(up{job="node"})
+      for: 5m
+      labels:
+        severity: critical
+      annotations:
+        summary: "Job node is missing"
+        description: "Prometheus has had no targets for job node for more than 5 minutes."
