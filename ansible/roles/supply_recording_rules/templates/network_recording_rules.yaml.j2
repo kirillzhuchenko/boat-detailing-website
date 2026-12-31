@@ -1,5 +1,7 @@
 groups:
   - name: node_network
+    labels:
+      rule_group: node_network
     rules:
       - record: instance:node_network_receive_bits:rate5m
         expr: |
