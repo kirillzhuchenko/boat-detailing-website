@@ -2,7 +2,6 @@ groups:
   - name: node_memory
     rules:
 
-      # Alert for available memory <10% for >10 minutes.
       - alert: LowMemoryAvailable
         expr: 100 * node_memory_MemAvailable_bytes{job="node"} / node_memory_MemTotal_bytes{job="node"} < 10
         for: 10m
@@ -12,7 +11,6 @@ groups:
           summary: "Low memory on {{ $labels.instance }}"
           description: "{{ $labels.instance }} of job {{ $labels.job }} has less than 10% memory available for more than 10 minutes (current value: {{ $value | humanize }}%)."
 
-      # Alert for available memory <5% for >5 minutes.
       - alert: CriticalMemoryAvailable
         expr: 100 * node_memory_MemAvailable_bytes{job="node"} / node_memory_MemTotal_bytes{job="node"} < 5
         for: 5m
@@ -22,7 +20,6 @@ groups:
           summary: "Memory almost exhausted on {{ $labels.instance }}"
           description: "{{ $labels.instance }} of job {{ $labels.job }} has less than 5% memory available for more than 5 minutes (current value: {{ $value | humanize }}%)."
 
-      # Alert for sustained swapping >1000 pages/s for >10 minutes.
       - alert: HighSwapActivity
         expr: rate(node_vmstat_pswpin{job="node"}[5m]) + rate(node_vmstat_pswpout{job="node"}[5m]) > 1000
         for: 10m
@@ -32,7 +29,6 @@ groups:
           summary: "Heavy swapping on {{ $labels.instance }}"
           description: "{{ $labels.instance }} of job {{ $labels.job }} has been swapping heavily for more than 10 minutes (current value: {{ $value | humanize }} pages/s)."
 
-      # Alert for any out-of-memory kill.
       - alert: OomKillDetected
         expr: increase(node_vmstat_oom_kill{job="node"}[5m]) > 0
         labels:

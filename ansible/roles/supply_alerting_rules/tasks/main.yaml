@@ -18,6 +18,7 @@
     - memory_alerting_rules.yaml
     - disk_alertingg_rules.yaml
     - network_alerting_rules.yaml
+    - service_down_alering_rules.yaml
   register: alerts
 
 - name: Start the monitoring stack

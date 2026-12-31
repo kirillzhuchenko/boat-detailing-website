@@ -2,7 +2,6 @@ groups:
   - name: node_disk
     rules:
 
-      # Alert for filesystem space <15% free for >15 minutes.
       - alert: DiskSpaceLow
         expr: |
           100 * node_filesystem_avail_bytes{job="node", fstype!~"tmpfs|overlay|squashfs"}
@@ -15,7 +14,6 @@ groups:
           summary: "Low disk space on {{ $labels.instance }}"
           description: "{{ $labels.mountpoint }} on {{ $labels.instance }} has less than 15% space free (current value: {{ $value | humanize }}%)."
 
-      # Alert for filesystem space <5% free for >5 minutes.
       - alert: DiskSpaceCritical
         expr: |
           100 * node_filesystem_avail_bytes{job="node", fstype!~"tmpfs|overlay|squashfs"}
@@ -28,7 +26,6 @@ groups:
           summary: "Disk almost full on {{ $labels.instance }}"
           description: "{{ $labels.mountpoint }} on {{ $labels.instance }} has less than 5% space free (current value: {{ $value | humanize }}%)."
 
-      # Alert if a filesystem below 40% free is predicted to fill within 24 hours.
       - alert: DiskFillingUp
         expr: |
           predict_linear(node_filesystem_avail_bytes{job="node", fstype!~"tmpfs|overlay|squashfs"}[6h], 24 * 3600) < 0
@@ -41,7 +38,6 @@ groups:
           summary: "Disk filling up on {{ $labels.instance }}"
           description: "{{ $labels.mountpoint }} on {{ $labels.instance }} is predicted to be full within 24 hours."
 
-      # Alert for free inodes <10% for >15 minutes.
       - alert: DiskInodesLow
         expr: |
           100 * node_filesystem_files_free{job="node", fstype!~"tmpfs|overlay|squashfs"}
@@ -54,7 +50,6 @@ groups:
           summary: "Low inodes on {{ $labels.instance }}"
           description: "{{ $labels.mountpoint }} on {{ $labels.instance }} has less than 10% inodes free (current value: {{ $value | humanize }}%)."
 
-      # Alert for average read latency >100ms for >15 minutes.
       - alert: HighDiskReadLatency
         expr: |
           rate(node_disk_read_time_seconds_total{job="node"}[5m])
@@ -66,7 +61,6 @@ groups:
           summary: "Slow disk reads on {{ $labels.instance }}"
           description: "{{ $labels.device }} on {{ $labels.instance }} has read latency above 100ms (current value: {{ $value | humanizeDuration }})."
 
-      # Alert for average write latency >100ms for >15 minutes.
       - alert: HighDiskWriteLatency
         expr: |
           rate(node_disk_write_time_seconds_total{job="node"}[5m])
